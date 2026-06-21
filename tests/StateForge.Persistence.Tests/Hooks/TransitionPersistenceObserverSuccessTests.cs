@@ -45,7 +45,7 @@ public class TransitionPersistenceObserverSuccessTests
         public TransitionPersistenceContext<OrderState, OrderEvent>? LastContext { get; private set; }
 
         public ValueTask<ObservationResult> ObserveAsync(TransitionPersistenceContext<OrderState, OrderEvent> context,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken = default)
         {
             LastContext = context;
             return ValueTask.FromResult(ObservationResult.Success());

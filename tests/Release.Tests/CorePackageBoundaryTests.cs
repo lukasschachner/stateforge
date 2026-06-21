@@ -7,7 +7,7 @@ public sealed class CorePackageBoundaryTests
     [Fact]
     public void CoreHasNoForbiddenProjectOrPackageDependencies()
     {
-        var project = PackableProject.All.Single(p => p.Name == "Core");
+        var project = PackableProject.All.Single(p => string.Equals(p.Name, "Core", StringComparison.Ordinal));
         var rule = PackageBoundaryRules.Load()[project.PackageId];
         var packageReferences = ProjectFileAssertions.PackageReferences(project.ProjectPath);
         var projectReferences = ProjectFileAssertions.ProjectReferences(project.ProjectPath);
@@ -26,7 +26,7 @@ public sealed class CorePackageBoundaryTests
     [Fact]
     public void CorePackageHasNoForbiddenFilesWhenArtifactExists()
     {
-        var project = PackableProject.All.Single(p => p.Name == "Core");
+        var project = PackableProject.All.Single(p => string.Equals(p.Name, "Core", StringComparison.Ordinal));
         var package = ReleaseArtifactLocator.FindPackage(project);
         if (package is null) return;
         PackageBoundaryRules.AssertNoForbiddenFiles(PackageArchiveInspector.Inspect(package).Files,

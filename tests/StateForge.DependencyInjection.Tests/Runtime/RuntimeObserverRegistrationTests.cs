@@ -14,8 +14,8 @@ public sealed class RuntimeObserverRegistrationTests
         var observer = new RecordingObserver();
         var services = new ServiceCollection();
         services.AddStateMachines(m => m.AddDefinition(DependencyInjectionTestDomain.Definition(), o => o.UseObserver(observer)));
-        using var provider = services.BuildServiceProvider();
-        var runtime = provider.GetRequiredService<IStateMachineRuntimeFactoryResolver>().GetFactory<TestState, TestEvent>().Create(TestState.Created, ConcurrencyMode.Fast);
+        await using var provider = services.BuildServiceProvider();
+        await using var runtime = provider.GetRequiredService<IStateMachineRuntimeFactoryResolver>().GetFactory<TestState, TestEvent>().Create(TestState.Created, ConcurrencyMode.Fast);
 
         await runtime.ApplyAsync(new Pay());
 

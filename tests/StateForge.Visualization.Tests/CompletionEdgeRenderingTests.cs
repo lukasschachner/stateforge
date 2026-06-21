@@ -18,9 +18,9 @@ public sealed class CompletionEdgeRenderingTests
         });
         var graph = definition.ExportGraph().Graph!;
 
-        Assert.Contains("completion", GraphvizDotRenderer.Render(graph));
-        Assert.Contains("completion", MermaidGraphRenderer.Render(graph));
-        Assert.Contains("completion", PlantUmlGraphRenderer.Render(graph));
+        Assert.Contains("completion", GraphvizDotRenderer.Render(graph), StringComparison.Ordinal);
+        Assert.Contains("completion", MermaidGraphRenderer.Render(graph), StringComparison.Ordinal);
+        Assert.Contains("completion", PlantUmlGraphRenderer.Render(graph), StringComparison.Ordinal);
     }
 
     private enum State

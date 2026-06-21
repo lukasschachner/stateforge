@@ -75,7 +75,7 @@ internal sealed class InMemorySnapshotStore : IStateSnapshotStore<OrderState>
     private static PersistenceVersion NextVersion(PersistenceVersion current)
     {
         var text = current.Value.ToString();
-        if (text is not null && text.Length > 1 && text[0] == 'v' && int.TryParse(text[1..], out var number))
+        if (text is not null && text.Length > 1 && text[0] == 'v' && int.TryParse(text[1..], System.Globalization.CultureInfo.InvariantCulture, out var number))
             return PersistenceVersion.From($"v{number + 1}");
 
         return PersistenceVersion.From(Guid.NewGuid().ToString("N"));

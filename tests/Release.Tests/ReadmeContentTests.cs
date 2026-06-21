@@ -15,7 +15,7 @@ public sealed class ReadmeContentTests
                      "Provider-neutral persistence", "transition observation", "OpenTelemetry instrumentation",
                      "Release validation"
                  }) Assert.Contains(phrase, readme, StringComparison.OrdinalIgnoreCase);
-        foreach (var packageId in PackableProject.All.Select(p => p.PackageId)) Assert.Contains(packageId, readme);
+        foreach (var packageId in PackableProject.All.Select(p => p.PackageId)) Assert.Contains(packageId, readme, StringComparison.Ordinal);
         foreach (var outOfScope in new[]
                  {
                      "workflow orchestration", "event sourcing", "hierarchical states", "parallel states",

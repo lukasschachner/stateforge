@@ -211,7 +211,7 @@ public sealed class ExternalStateMachineRuntime<TState, TEvent> : IAsyncDisposab
             if (!outcome.Committed) return outcome;
 
             var regionDefinition = Definition.GetParallelRegions(owner)
-                .First(definition => definition.RegionId == region.RegionId);
+                .First(definition => string.Equals(definition.RegionId, region.RegionId, StringComparison.Ordinal));
             entries[region.RegionId] = new ActiveRegionEntry<TState>(
                 region.RegionId,
                 region.RegionName,

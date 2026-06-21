@@ -25,7 +25,7 @@ public sealed class GeneratedParallelRegionRuntimeTests
         var result = GeneratorTestHost.Run(source);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains(".Region(\"Fulfillment\", S.Fulfillment", result.GeneratedSource);
-        Assert.Contains(".Region(\"Billing\", S.Billing", result.GeneratedSource);
+        Assert.Contains(".Region(\"Fulfillment\", S.Fulfillment", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".Region(\"Billing\", S.Billing", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

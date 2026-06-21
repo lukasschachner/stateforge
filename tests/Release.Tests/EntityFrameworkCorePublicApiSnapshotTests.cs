@@ -7,6 +7,6 @@ public sealed class EntityFrameworkCorePublicApiSnapshotTests
     [Fact]
     public void EntityFrameworkCorePublicApiMatchesApprovedSnapshot()
     {
-        PublicApiSnapshotAssert.MatchesApproved(PackableProject.All.Single(p => p.Name == "Persistence.EntityFrameworkCore"));
+        PublicApiSnapshotAssert.MatchesApproved(PackableProject.All.Single(p => string.Equals(p.Name, "Persistence.EntityFrameworkCore", StringComparison.Ordinal)));
     }
 }

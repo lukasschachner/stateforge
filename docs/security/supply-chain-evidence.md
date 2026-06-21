@@ -144,3 +144,7 @@ Two new distributable packages are included in packable-project discovery: `Stat
 ## Feature 023 efcore persistence adapter
 
 A new distributable package `StateForge.Persistence.EntityFrameworkCore` is included in packable-project discovery and release validation. SBOM/provenance/signing coverage follows existing release workflow controls. No current advisory requires a feature-specific VEX entry.
+
+## ASP.NET Core package supply-chain evidence (2026-05-17)
+
+`StateForge.AspNetCore` is a new release artifact in the solution. Public API snapshots, package metadata tests, package-boundary rules, format/test/pack validation, SBOM/VEX considerations, and provenance evidence must include this package before release. The package has no built-in storage provider or exporter dependencies.

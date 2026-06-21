@@ -23,30 +23,30 @@ var definition = StateMachineDefinition<DocumentState, DocumentEvent>.Create(bui
 });
 
 var runtime = definition.CreateRuntime(DocumentState.Draft);
-var enteredReview = await runtime.ApplyAsync(new Submit());
+var enteredReview = await runtime.ApplyAsync(new Submit()).ConfigureAwait(false);
 Console.WriteLine($"Active leaf: {enteredReview.ActiveLeafState}");
 Console.WriteLine($"Active path: {enteredReview.ActiveStatePath}");
 
-var legal = await runtime.ApplyAsync(new Submit());
+var legal = await runtime.ApplyAsync(new Submit()).ConfigureAwait(false);
 Console.WriteLine($"After submit: {legal.ActiveStatePath}");
 var activeSnapshot = runtime.CaptureActiveStateSnapshot();
 Console.WriteLine($"Active snapshot: {activeSnapshot.Kind} {activeSnapshot.ActivePath}");
 var restoredFromSnapshot = definition.CreateRuntime(activeSnapshot);
 Console.WriteLine($"Snapshot restored leaf: {restoredFromSnapshot.CurrentState}");
 
-var suspended = await runtime.ApplyAsync(new Pause());
+var suspended = await runtime.ApplyAsync(new Pause()).ConfigureAwait(false);
 Console.WriteLine($"Suspended at: {suspended.ResultingState}");
 
-var resumed = await runtime.ApplyAsync(new Resume());
+var resumed = await runtime.ApplyAsync(new Resume()).ConfigureAwait(false);
 Console.WriteLine($"History restored path: {resumed.ActiveStatePath}");
 
-var rejected = await runtime.ApplyAsync(new Cancel());
+var rejected = await runtime.ApplyAsync(new Cancel()).ConfigureAwait(false);
 Console.WriteLine($"Parent fallback result: {rejected.ResultingState}");
 
 var completionRuntime = definition.CreateRuntime(DocumentState.Draft);
-await completionRuntime.ApplyAsync(new Submit());
-await completionRuntime.ApplyAsync(new Submit());
-var completedReview = await completionRuntime.ApplyAsync(new Approve());
+await completionRuntime.ApplyAsync(new Submit()).ConfigureAwait(false);
+await completionRuntime.ApplyAsync(new Submit()).ConfigureAwait(false);
+var completedReview = await completionRuntime.ApplyAsync(new Approve()).ConfigureAwait(false);
 Console.WriteLine($"Completion transition result: {completedReview.ResultingState} ({completedReview.Transition?.TriggerKind})");
 
 var parallelDefinition = StateMachineDefinition<ParallelSampleState, ParallelSampleEvent>.Create(builder =>
@@ -62,14 +62,14 @@ var parallelDefinition = StateMachineDefinition<ParallelSampleState, ParallelSam
         .GoTo(ParallelSampleState.CapturingPayment);
 });
 var parallelRuntime = parallelDefinition.CreateRuntime(ParallelSampleState.Operational);
-await parallelRuntime.ApplyAsync(ParallelSampleEvent.Advance);
+await parallelRuntime.ApplyAsync(ParallelSampleEvent.Advance).ConfigureAwait(false);
 Console.WriteLine("Parallel regions: " + string.Join(", ",
     parallelRuntime.ActiveStateShape.ActiveRegions.Select(r => $"{r.RegionName}={r.ActiveLeafState}")));
 var parallelSnapshot = parallelRuntime.CaptureActiveStateSnapshot();
 Console.WriteLine("Parallel active snapshot: " + string.Join(", ",
     parallelSnapshot.RegionSnapshots.Select(r => $"{r.RegionName}={r.ActiveLeafState}")));
-await parallelRuntime.ApplyAsync(ParallelSampleEvent.Cancel);
-await parallelRuntime.ApplyAsync(ParallelSampleEvent.Resume);
+await parallelRuntime.ApplyAsync(ParallelSampleEvent.Cancel).ConfigureAwait(false);
+await parallelRuntime.ApplyAsync(ParallelSampleEvent.Resume).ConfigureAwait(false);
 Console.WriteLine("Parallel history restored regions: " + string.Join(", ",
     parallelRuntime.ActiveStateShape.ActiveRegions.Select(r => $"{r.RegionName}={r.ActiveLeafState}")));
 Console.WriteLine("Parallel history snapshots: " + string.Join(", ",

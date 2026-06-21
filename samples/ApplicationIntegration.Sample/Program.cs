@@ -42,17 +42,21 @@ services.AddStateMachines(machines =>
     machines.AddDefinition(definition);
 });
 
-using var provider = services.BuildServiceProvider();
-var validator = provider.GetRequiredService<IStateMachineRegistrationValidator>();
+var provider = services.BuildServiceProvider();
+
+await using (provider.ConfigureAwait(false))
+{
+    var validator = provider.GetRequiredService<IStateMachineRegistrationValidator>();
 var validation = await validator.ValidateAsync();
 if (!validation.Succeeded) throw new InvalidOperationException(validation.ToDisplayString());
 
 var factory = provider.GetRequiredService<IStateMachineRuntimeFactoryResolver>()
     .GetFactory<CheckoutState, CheckoutEvent>("checkout");
-var runtime = factory.Create(CheckoutState.Cart, ConcurrencyMode.Serialized);
+await using var runtime = factory.Create(CheckoutState.Cart, ConcurrencyMode.Serialized);
 var outcome = await runtime.ApplyAsync(CheckoutEvent.Pay);
 
 Console.WriteLine($"Application integration sample completed: {outcome.Category} -> {runtime.CurrentState}");
+}
 
 internal enum CheckoutState { Cart, Paid }
 internal enum CheckoutEvent { Pay }

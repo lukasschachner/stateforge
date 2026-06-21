@@ -116,7 +116,7 @@ public class TransitionPersistenceObserverNonChangingTests
         public TransitionPersistenceContext<int, int>? LastContext { get; private set; }
 
         public ValueTask<ObservationResult> ObserveAsync(TransitionPersistenceContext<int, int> context,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken = default)
         {
             LastContext = context;
             return ValueTask.FromResult(ObservationResult.Success());

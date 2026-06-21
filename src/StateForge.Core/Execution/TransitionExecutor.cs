@@ -637,9 +637,11 @@ internal sealed class TransitionExecutor<TState, TEvent>
         }
     }
 
+#pragma warning disable RCS1194 // private exception — standard constructors not applicable
     private sealed class TransitionBehaviorException(TransitionLifecyclePhase phase, Exception innerException)
         : Exception(innerException.Message, innerException)
     {
         public TransitionLifecyclePhase Phase { get; } = phase;
     }
+#pragma warning restore RCS1194
 }

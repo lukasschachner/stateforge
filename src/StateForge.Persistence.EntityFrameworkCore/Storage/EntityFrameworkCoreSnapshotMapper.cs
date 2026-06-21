@@ -1,3 +1,4 @@
+using System.Globalization;
 using StateForge.Persistence.Diagnostics;
 using StateForge.Persistence.EntityFrameworkCore.Diagnostics;
 using StateForge.Persistence.EntityFrameworkCore.Serialization;
@@ -57,7 +58,7 @@ internal static class EntityFrameworkCoreSnapshotMapper
                 record.InstanceId,
                 record.DefinitionId,
                 activeState,
-                PersistenceVersion.From(record.Version, record.Version.ToString()),
+                PersistenceVersion.From(record.Version, record.Version.ToString(CultureInfo.InvariantCulture)),
                 properties);
 
             return SnapshotLoadResult<TState>.Loaded(snapshot);

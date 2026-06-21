@@ -171,3 +171,12 @@
 - CWE-502: no unsafe binary/object graph deserialization; default converters are string/enum/json.
 - Safe diagnostics: default diagnostics avoid payload/secret/connection-string/provider-exception leakage.
 - No new auth/crypto/network surfaces were introduced.
+
+## ASP.NET Core HTTP integration checkpoint (2026-05-17)
+
+- HTTP route values are bound through typed conversion with malformed route values rejected as bad requests.
+- JSON dispatch bodies are treated as untrusted input and malformed payloads return `400 Bad Request`.
+- Host load/save callbacks receive request cancellation tokens.
+- Non-permitted events and save conflicts do not report accepted transitions or save successful state.
+- Problem details use sanitized category/detail text and do not expose stack traces or raw exceptions.
+- Authentication, authorization, tenancy, rate limiting, and TLS are delegated to host ASP.NET Core middleware and policies.

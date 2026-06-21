@@ -5,8 +5,8 @@ public sealed record StateMachineIdentity
 {
     public StateMachineIdentity(string? name, Type stateType, Type eventType)
     {
-        if (stateType is null) throw new ArgumentNullException(nameof(stateType));
-        if (eventType is null) throw new ArgumentNullException(nameof(eventType));
+        ArgumentNullException.ThrowIfNull(stateType);
+        ArgumentNullException.ThrowIfNull(eventType);
         if (name is not null && string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Machine name must be non-empty when supplied.", nameof(name));
 

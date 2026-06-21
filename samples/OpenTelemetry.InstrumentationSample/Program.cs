@@ -5,7 +5,7 @@ using StateForge.OpenTelemetry;
 
 var activities = new List<Activity>();
 using var activityListener = new ActivityListener();
-activityListener.ShouldListenTo = source => source.Name == StateMachineTelemetryNames.ActivitySourceName;
+activityListener.ShouldListenTo = source => string.Equals(source.Name, StateMachineTelemetryNames.ActivitySourceName, StringComparison.Ordinal);
 activityListener.Sample = (ref _) => ActivitySamplingResult.AllDataAndRecorded;
 activityListener.ActivityStopped = activity => activities.Add(activity);
 ActivitySource.AddActivityListener(activityListener);
@@ -13,7 +13,7 @@ ActivitySource.AddActivityListener(activityListener);
 using var meterListener = new MeterListener();
 meterListener.InstrumentPublished = (instrument, listener) =>
 {
-    if (instrument.Meter.Name == StateMachineTelemetryNames.MeterName) listener.EnableMeasurementEvents(instrument);
+    if (string.Equals(instrument.Meter.Name, StateMachineTelemetryNames.MeterName, StringComparison.Ordinal)) listener.EnableMeasurementEvents(instrument);
 };
 meterListener.SetMeasurementEventCallback<long>((instrument, value, tags, _) =>
     Console.WriteLine($"Metric {instrument.Name}={value}"));
@@ -30,8 +30,8 @@ var definition = StateMachineDefinition<OrderState, OrderEvent>.Create(builder =
 });
 
 using var observer = new StateMachineTelemetryObserver<OrderState, OrderEvent>();
-await definition.ApplyAsync(OrderState.Draft, new Submit(), observer: observer);
-await definition.ApplyAsync(OrderState.Draft, new Reject(), observer: observer);
+await definition.ApplyAsync(OrderState.Draft, new Submit(), observer: observer).ConfigureAwait(false);
+await definition.ApplyAsync(OrderState.Draft, new Reject(), observer: observer).ConfigureAwait(false);
 
 foreach (var activity in activities)
 {

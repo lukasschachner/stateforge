@@ -27,11 +27,11 @@ public sealed class DslAdvancedDeclarationTests
                      """;
         var result = GeneratorTestHost.Run(source);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("machine.WithMetadata(\"owner\", \"ops\")", result.GeneratedSource);
-        Assert.Contains(".WithMetadata(\"label\", \"alpha\")", result.GeneratedSource);
-        Assert.Contains(".Self()", result.GeneratedSource);
-        Assert.Contains(".Internal()", result.GeneratedSource);
-        Assert.Contains(".When(Can).Execute(Do)", result.GeneratedSource);
+        Assert.Contains("machine.WithMetadata(\"owner\", \"ops\")", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".WithMetadata(\"label\", \"alpha\")", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".Self()", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".Internal()", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".When(Can).Execute(Do)", result.GeneratedSource, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -61,12 +61,12 @@ public sealed class DslAdvancedDeclarationTests
         var result = GeneratorTestHost.Run(source);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("machine.State(S.Root).InitialChild(S.A).WithHistory(global::StateForge.Core.Definitions.HistoryMode.Shallow, S.A);", result.GeneratedSource);
-        Assert.Contains("machine.State(S.B).ChildOf(S.Root).Terminal();", result.GeneratedSource);
+        Assert.Contains("machine.State(S.Root).InitialChild(S.A).WithHistory(global::StateForge.Core.Definitions.HistoryMode.Shallow, S.A);", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("machine.State(S.B).ChildOf(S.Root).Terminal();", result.GeneratedSource, StringComparison.Ordinal);
         var fulfillmentRegion = "machine.ParallelComposite(S.Operational).Region(\"Fulfillment\", S.Pick, new global::S[] { S.PickDone }, new global::S[] { S.PickDone });";
         var billingRegion = "machine.ParallelComposite(S.Operational).Region(\"Billing\", S.Pay, new global::S[] { S.PayDone }, new global::S[] { S.PayDone });";
-        Assert.Contains(fulfillmentRegion, result.GeneratedSource);
-        Assert.Contains(billingRegion, result.GeneratedSource);
+        Assert.Contains(fulfillmentRegion, result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(billingRegion, result.GeneratedSource, StringComparison.Ordinal);
         Assert.True(result.GeneratedSource.IndexOf(fulfillmentRegion, StringComparison.Ordinal) <
                     result.GeneratedSource.IndexOf(billingRegion, StringComparison.Ordinal));
     }

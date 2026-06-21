@@ -60,7 +60,7 @@ public static class DefinitionGraphExporter
                 definition.TryGetEffectiveHistoryFallback(s.Value, out var fallback);
                 return new GraphHistoryMarker<TState>(s.Value, s.HistoryMode.ToString(), fallback,
                     s.HistoryMode != HistoryMode.Deep ||
-                    !validation.Errors.Any(f => f.Code == HierarchyValidationCodes.AmbiguousDeepHistory));
+                    !validation.Errors.Any(f => string.Equals(f.Code, HierarchyValidationCodes.AmbiguousDeepHistory, StringComparison.Ordinal)));
             })
             .ToArray();
 

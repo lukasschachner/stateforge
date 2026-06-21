@@ -11,8 +11,8 @@ public sealed class ReleaseDocumentationTests
         var script = ProjectPaths.ReadAllText("eng/validate-release.sh");
         foreach (var command in ReleaseValidationFacts.OrderedCliCommands)
         {
-            Assert.Contains(command, docs);
-            Assert.Contains(command, script);
+            Assert.Contains(command, docs, StringComparison.Ordinal);
+            Assert.Contains(command, script, StringComparison.Ordinal);
         }
     }
 

@@ -3,6 +3,7 @@ namespace StateForge.DependencyInjection.Registration;
 /// <summary>Exception raised for invalid or ambiguous state machine adapter registrations.</summary>
 public sealed class StateMachineRegistrationException : InvalidOperationException
 {
+    public StateMachineRegistrationException() : base("State machine registration failed.") { }
     public StateMachineRegistrationException(string message) : base(message) { }
     public StateMachineRegistrationException(string message, Exception innerException) : base(message, innerException) { }
 }

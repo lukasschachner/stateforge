@@ -51,7 +51,7 @@ internal sealed class ParallelHistoryStore<TState>
     private void RecordEntry<TEvent>(StateMachineDefinition<TState, TEvent> definition, TState compositeState,
         ActiveRegionEntry<TState> entry)
     {
-        var region = definition.GetParallelRegions(compositeState).FirstOrDefault(r => r.RegionId == entry.RegionId);
+        var region = definition.GetParallelRegions(compositeState).FirstOrDefault(r => string.Equals(r.RegionId, entry.RegionId, StringComparison.Ordinal));
         if (region is null) return;
 
         if (!_records.TryGetValue(compositeState, out var compositeRecords))

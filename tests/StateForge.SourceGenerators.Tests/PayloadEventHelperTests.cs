@@ -20,7 +20,7 @@ public sealed class PayloadEventHelperTests
 
         var result = GeneratorTestHost.Run(source);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.DoesNotContain("ApplyPayAsync", result.GeneratedSource);
-        Assert.Contains("reason=UnsupportedEventShape", result.GeneratedSource);
+        Assert.DoesNotContain("ApplyPayAsync", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("reason=UnsupportedEventShape", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

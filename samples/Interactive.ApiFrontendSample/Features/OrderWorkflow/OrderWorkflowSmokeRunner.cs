@@ -10,8 +10,10 @@ internal static class OrderWorkflowSmokeRunner
         services.AddLogging(builder => builder.AddSimpleConsole(options => options.SingleLine = true));
         services.AddOrderWorkflowDemo();
 
-        await using var provider = services.BuildServiceProvider();
-        var validation = await provider.GetRequiredService<IStateMachineRegistrationValidator>().ValidateAsync();
+        var provider = services.BuildServiceProvider();
+        await using (provider.ConfigureAwait(false))
+        {
+            var validation = await provider.GetRequiredService<IStateMachineRegistrationValidator>().ValidateAsync();
         if (!validation.Succeeded)
             throw new InvalidOperationException(validation.ToDisplayString());
 
@@ -73,5 +75,6 @@ internal static class OrderWorkflowSmokeRunner
             throw new InvalidOperationException($"Expected final state Completed but got {state.CurrentState}.");
 
         Console.WriteLine($"Interactive API frontend sample smoke test completed: state={state.CurrentState}");
+        }
     }
 }

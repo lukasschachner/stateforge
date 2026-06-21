@@ -99,3 +99,7 @@ The generator inspects compiler syntax/semantic data and does not execute user g
 - Validate persisted record required fields and definition identity before constructing loaded snapshots.
 - Use safe conversion boundaries for state/payload conversion; avoid unsafe binary deserialization.
 - Keep diagnostics high-level and redacted; do not expose payloads, connection strings, secrets, stack traces, or provider exception text by default.
+
+## ASP.NET Core HTTP/JSON handling evidence (2026-05-17)
+
+The HTTP adapter uses ASP.NET Core request JSON deserialization, typed route binding, explicit cancellation-token propagation, and sanitized problem-detail mapping. Exception disclosure is avoided in public error bodies; callback diagnostics are modeled separately and only safe diagnostics are emitted.

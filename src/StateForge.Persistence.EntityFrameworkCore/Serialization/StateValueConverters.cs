@@ -85,7 +85,7 @@ public static class StateValueConverters
             ArgumentNullException.ThrowIfNull(properties);
             if (properties.Count == 0) return null;
 
-            var map = properties.ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+            var map = properties.ToDictionary(kvp => kvp.Key, kvp => kvp.Value, StringComparer.Ordinal);
             return JsonSerializer.Serialize(map, Options);
         }
 

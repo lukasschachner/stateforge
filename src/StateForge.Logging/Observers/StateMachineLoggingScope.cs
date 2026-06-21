@@ -10,6 +10,7 @@ public static class StateMachineLoggingScope
     {
         if (!options.EnableScopes) return null;
         var scope = new Dictionary<string, object?>
+(StringComparer.Ordinal)
         {
             ["MachineIdentity"] = record.MachineIdentity,
             ["EventIdentity"] = record.EventIdentity,

@@ -74,7 +74,7 @@ internal sealed class ParallelHistoryRestorePlanner<TState>
             .OrderBy(entry => entry.RegionOrder)
             .Select(entry =>
             {
-                var region = definition.GetParallelRegions(compositeState).First(r => r.RegionId == entry.RegionId);
+                var region = definition.GetParallelRegions(compositeState).First(r => string.Equals(r.RegionId, entry.RegionId, StringComparison.Ordinal));
                 return new ActiveRegionEntry<TState>(entry.RegionId, entry.RegionName, entry.ResolvedLeafState,
                     entry.ResolvedPath,
                     region.TerminalStates.Contains(entry.ResolvedLeafState, EqualityComparer<TState>.Default));

@@ -7,7 +7,7 @@ public sealed class EntityFrameworkCorePackageBoundaryTests
     [Fact]
     public void EntityFrameworkCorePackageDependsOnPersistenceCoreAndEfCoreOnly()
     {
-        var project = PackableProject.All.Single(p => p.Name == "Persistence.EntityFrameworkCore");
+        var project = PackableProject.All.Single(p => string.Equals(p.Name, "Persistence.EntityFrameworkCore", StringComparison.Ordinal));
         var references = ProjectFileAssertions.ProjectReferences(project.ProjectPath);
 
         Assert.Equal([
@@ -25,7 +25,7 @@ public sealed class EntityFrameworkCorePackageBoundaryTests
     [Fact]
     public void EntityFrameworkCorePackageHasNoForbiddenFilesWhenArtifactExists()
     {
-        var project = PackableProject.All.Single(p => p.Name == "Persistence.EntityFrameworkCore");
+        var project = PackableProject.All.Single(p => string.Equals(p.Name, "Persistence.EntityFrameworkCore", StringComparison.Ordinal));
         var package = ReleaseArtifactLocator.FindPackage(project);
         if (package is null) return;
 

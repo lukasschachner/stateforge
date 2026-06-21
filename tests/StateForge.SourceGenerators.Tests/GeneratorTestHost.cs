@@ -44,7 +44,7 @@ public static class GeneratorTestHost
 
     public static IEnumerable<Diagnostic> GeneratorDiagnostics(this GeneratorRunResult result, string id)
     {
-        return result.RunResult.Diagnostics.Concat(result.Compilation.GetDiagnostics()).Where(d => d.Id == id);
+        return result.RunResult.Diagnostics.Concat(result.Compilation.GetDiagnostics()).Where(d => string.Equals(d.Id, id, StringComparison.Ordinal));
     }
 
     public static void AssertCompiles(GeneratorRunResult result)

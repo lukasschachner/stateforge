@@ -22,7 +22,7 @@ public sealed class StaticGraphDiagnosticTests
 
         var diagnostic = GeneratorDiagnosticAssertions.AssertDiagnostic(
             GeneratorTestHost.Run(source), "SMG016", DiagnosticSeverity.Error, "unreachable");
-        Assert.Contains("S.C", diagnostic.GetMessage());
+        Assert.Contains("S.C", diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -40,7 +40,7 @@ public sealed class StaticGraphDiagnosticTests
 
         var diagnostic = GeneratorDiagnosticAssertions.AssertDiagnostic(
             GeneratorTestHost.Run(source), "SMG017", DiagnosticSeverity.Error, "non-terminal");
-        Assert.Contains("S.B", diagnostic.GetMessage());
+        Assert.Contains("S.B", diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public sealed class StaticGraphDiagnosticTests
 
         var diagnostic = GeneratorDiagnosticAssertions.AssertDiagnostic(
             GeneratorTestHost.Run(source), "SMG018", DiagnosticSeverity.Error, "terminal");
-        Assert.Contains("S.Done", diagnostic.GetMessage());
+        Assert.Contains("S.Done", diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 
     [Fact]

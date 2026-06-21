@@ -143,3 +143,7 @@ Added dependency review entries:
 - `Microsoft.EntityFrameworkCore.InMemory` (test/sample-only): approved for deterministic tests and sample.
 
 No EF provider dependency is shipped by `StateForge.Persistence.EntityFrameworkCore`; provider packages remain test/sample-only.
+
+## ASP.NET Core HTTP integration evidence (2026-05-17)
+
+`StateForge.AspNetCore` is a new optional package that references `StateForge.Core` and the ASP.NET Core shared framework. It does not add EF Core, SQL, NoSQL, exporters, visualization, source-generator, or concrete storage-provider dependencies. Package-boundary rules in `eng/package-boundaries.json` include an explicit `StateForge.AspNetCore` entry.

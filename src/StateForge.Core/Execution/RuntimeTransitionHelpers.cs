@@ -16,7 +16,7 @@ internal static class RuntimeTransitionHelpers
                 ? region.ActiveLeafState
                 : InitialChildResolver.ResolveTargetLeaf(definition, transition.TargetState);
             var regionDefinition = definition.GetParallelRegions(activeShape.OwningCompositeState!)
-                .First(candidate => candidate.RegionId == region.RegionId);
+                .First(candidate => string.Equals(candidate.RegionId, region.RegionId, StringComparison.Ordinal));
             entries[region.RegionId] = new ActiveRegionEntry<TState>(
                 region.RegionId,
                 region.RegionName,

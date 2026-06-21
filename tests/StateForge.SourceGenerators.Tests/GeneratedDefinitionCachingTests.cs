@@ -8,8 +8,8 @@ public sealed class GeneratedDefinitionCachingTests
         var result = GeneratorTestHost.Run(TestSources.AttributeLifecycle);
         GeneratorTestHost.AssertCompiles(result);
         Assert.Contains("Lazy<global::StateForge.Core.Definitions.StateMachineDefinition",
-            result.GeneratedSource);
-        Assert.Contains("Definition => __generatedDefinition.Value", result.GeneratedSource);
-        Assert.Contains("CreateDefinition()", result.GeneratedSource);
+            result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("Definition => __generatedDefinition.Value", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("CreateDefinition()", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

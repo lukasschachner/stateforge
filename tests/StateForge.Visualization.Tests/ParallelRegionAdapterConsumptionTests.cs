@@ -20,8 +20,8 @@ public sealed class ParallelRegionAdapterConsumptionTests
         });
         var graph = definition.ExportGraph().Graph!;
 
-        Assert.Contains("parallel-region", MermaidGraphRenderer.Render(graph));
-        Assert.Contains("parallel-region", GraphvizDotRenderer.Render(graph));
-        Assert.Contains("parallel-region", PlantUmlGraphRenderer.Render(graph));
+        Assert.Contains("parallel-region", MermaidGraphRenderer.Render(graph), StringComparison.Ordinal);
+        Assert.Contains("parallel-region", GraphvizDotRenderer.Render(graph), StringComparison.Ordinal);
+        Assert.Contains("parallel-region", PlantUmlGraphRenderer.Render(graph), StringComparison.Ordinal);
     }
 }

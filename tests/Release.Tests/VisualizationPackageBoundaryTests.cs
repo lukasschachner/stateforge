@@ -10,7 +10,7 @@ public sealed class VisualizationPackageBoundaryTests
     [InlineData("Visualization.PlantUML", "src/StateForge.Visualization.PlantUML/StateForge.Visualization.PlantUML.csproj")]
     public void VisualizationRenderersDependOnlyOnCoreAndNoForbiddenPackages(string name, string path)
     {
-        var project = PackableProject.All.Single(p => p.Name == name);
+        var project = PackableProject.All.Single(p => string.Equals(p.Name, name, StringComparison.Ordinal));
         Assert.Equal(path, project.ProjectPath);
 
         var packageRefs = ProjectFileAssertions.PackageReferences(project.ProjectPath);

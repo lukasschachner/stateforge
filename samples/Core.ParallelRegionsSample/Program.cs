@@ -14,15 +14,15 @@ internal static class Program
         PrintActiveRegions(runtime.ActiveStateShape);
         PrintCompletionStatus("Completion status before all terminal", runtime.ActiveStateShape);
 
-        await runtime.ApplyAsync(OrderEvent.PickStarted);
+        await runtime.ApplyAsync(OrderEvent.PickStarted).ConfigureAwait(false);
         Console.WriteLine("Dispatch PickStarted: Fulfillment advances; Billing stays waiting.");
         PrintActiveRegions(runtime.ActiveStateShape);
 
-        await runtime.ApplyAsync(OrderEvent.PaymentStarted);
+        await runtime.ApplyAsync(OrderEvent.PaymentStarted).ConfigureAwait(false);
         Console.WriteLine("Dispatch PaymentStarted: Billing advances; Fulfillment stays packing.");
         PrintActiveRegions(runtime.ActiveStateShape);
 
-        await runtime.ApplyAsync(OrderEvent.CompleteOrder);
+        await runtime.ApplyAsync(OrderEvent.CompleteOrder).ConfigureAwait(false);
         Console.WriteLine("Dispatch CompleteOrder: shared event advances both independent regions.");
         PrintActiveRegions(runtime.ActiveStateShape);
         PrintCompletionStatus("Completion status after all terminal", runtime.ActiveStateShape);

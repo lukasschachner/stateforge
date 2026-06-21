@@ -9,12 +9,12 @@ public sealed class GraphIntrospectionSampleTests
     {
         var output = CommandRunner.Run("dotnet",
             "run --project samples/Graph.IntrospectionSample/Graph.IntrospectionSample.csproj --configuration Release");
-        Assert.Contains("Graph introspection sample completed", output);
-        Assert.Contains("Parallel region:", output);
-        Assert.Contains("Parallel history definition:", output);
-        Assert.Contains("Active parallel shape:", output);
-        Assert.Contains("Active snapshot kind:", output);
-        Assert.Contains("Introspection snapshot kind:", output);
-        Assert.Contains("Recorded parallel history:", output);
+        Assert.Contains("Graph introspection sample completed", output, StringComparison.Ordinal);
+        Assert.Contains("Parallel region:", output, StringComparison.Ordinal);
+        Assert.Contains("Parallel history definition:", output, StringComparison.Ordinal);
+        Assert.Contains("Active parallel shape:", output, StringComparison.Ordinal);
+        Assert.Contains("Active snapshot kind:", output, StringComparison.Ordinal);
+        Assert.Contains("Introspection snapshot kind:", output, StringComparison.Ordinal);
+        Assert.Contains("Recorded parallel history:", output, StringComparison.Ordinal);
     }
 }

@@ -20,6 +20,6 @@ public sealed class CompletionHistoryDiagnosticTests
 
         var diagnostic = GeneratorDiagnosticAssertions.AssertDiagnostic(
             GeneratorTestHost.Run(source), "SMG014", DiagnosticSeverity.Error, "history fallback");
-        Assert.Contains("child", diagnostic.GetMessage());
+        Assert.Contains("child", diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 }

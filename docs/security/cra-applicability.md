@@ -65,3 +65,7 @@ CRA applicability remains governed by the baseline pre-publication reassessment 
 ## Feature Implementation: Transition Preview Diagnostics (2026-05-13)
 
 CRA applicability remains governed by the baseline pre-publication reassessment gate. This feature adds additive Core public API, tests, docs, and release evidence, but does not alter product distribution, vulnerability-handling workflow, networked behavior, commercial offering, or EU market-placement assumptions. Reassess before public package publication as usual.
+
+## ASP.NET Core HTTP integration note (2026-05-17)
+
+The new optional HTTP integration may be distributed as a package with the rest of StateForge. It does not add credential handling, cryptography, or deployment infrastructure. Host applications remain responsible for operational security controls. CRA applicability should be revisited before public/commercial distribution.

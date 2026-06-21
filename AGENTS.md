@@ -3,7 +3,7 @@
 Guidance for AI coding agents working in this repository.
 
 <!-- SPECKIT START -->
-Active Spec Kit plan: `specs/023-efcore-persistence-adapter/plan.md`.
+Active Spec Kit plan: `specs/024-aspnetcore-http-integration/plan.md`.
 For feature-specific implementation context, read this plan and the feature directory referenced by `.specify/feature.json`, especially when implementing a `/speckit.*` task.
 <!-- SPECKIT END -->
 

@@ -64,3 +64,7 @@ Add a section like this to `plan.md`:
 - Recorded ASVS/SBOM/VEX/SLSA/OpenSSF/CRA applicability decisions with links to `docs/security/` evidence.
 - Add explicit security tasks if implementation touches relevant surfaces.
 ```
+
+## 024 ASP.NET Core HTTP integration retrofit evidence (2026-05-17)
+
+Security-governance tasks were added for HTTP input validation, JSON handling, route binding, cancellation, sanitized errors, dependency/package boundaries, ASVS Level 1 host-control delegation, MSL evidence, and supply-chain/VEX notes.

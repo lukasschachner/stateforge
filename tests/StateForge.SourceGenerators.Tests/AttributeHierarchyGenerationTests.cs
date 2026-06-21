@@ -22,9 +22,9 @@ public sealed class AttributeHierarchyGenerationTests
         var result = GeneratorTestHost.Run(source);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("machine.State(S.Root).InitialChild(S.A).WithHistory(global::StateForge.Core.Definitions.HistoryMode.Shallow, S.A);", result.GeneratedSource);
-        Assert.Contains("machine.State(S.A).ChildOf(S.Root);", result.GeneratedSource);
-        Assert.Contains("machine.State(S.Done).ChildOf(S.Root).Terminal();", result.GeneratedSource);
-        Assert.Contains("machine.State(S.A).On(E.Next).GoTo(S.Done);", result.GeneratedSource);
+        Assert.Contains("machine.State(S.Root).InitialChild(S.A).WithHistory(global::StateForge.Core.Definitions.HistoryMode.Shallow, S.A);", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("machine.State(S.A).ChildOf(S.Root);", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("machine.State(S.Done).ChildOf(S.Root).Terminal();", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("machine.State(S.A).On(E.Next).GoTo(S.Done);", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

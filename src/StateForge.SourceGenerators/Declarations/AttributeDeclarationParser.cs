@@ -66,8 +66,9 @@ public static class AttributeDeclarationParser
     {
         var symbol = semanticModel.GetSymbolInfo(attribute, cancellationToken).Symbol as IMethodSymbol;
         var attributeType = symbol?.ContainingType;
-        return attributeType?.Name == name + "Attribute" &&
-               attributeType.ContainingNamespace.ToDisplayString() == "StateForge.SourceGeneration";
+        return attributeType is not null &&
+            string.Equals(attributeType.Name, name + "Attribute", StringComparison.Ordinal) &&
+            string.Equals(attributeType.ContainingNamespace.ToDisplayString(), "StateForge.SourceGeneration", StringComparison.Ordinal);
     }
 
     private static void ParseState(AttributeSyntax attribute, SemanticModel semanticModel,
@@ -78,10 +79,9 @@ public static class AttributeDeclarationParser
         var expr = args.Value[0].Expression;
         var expression = SyntaxValue.ExpressionText(expr);
         var key = SyntaxValue.IdentityForExpression(semanticModel, expr, cancellationToken);
-        var terminal = args.Value.Any(a =>
-            a.NameEquals?.Name.Identifier.ValueText == "IsTerminal" &&
+        var terminal = args.Value.Any(a => string.Equals(a.NameEquals?.Name.Identifier.ValueText, "IsTerminal", StringComparison.Ordinal) &&
             semanticModel.GetConstantValue(a.Expression, cancellationToken).Value is true);
-        var state = declaration.States.FirstOrDefault(s => s.IdentityKey == key);
+        var state = declaration.States.FirstOrDefault(s => string.Equals(s.IdentityKey, key, StringComparison.Ordinal));
         if (state is null)
         {
             state = new DeclaredState(expression, expression, key,
@@ -128,7 +128,7 @@ public static class AttributeDeclarationParser
         if (parallel is not null && AdvancedDeclarationParserHelpers.BoolConstant(semanticModel, parallel.Expression, cancellationToken))
         {
             state.IsParallelComposite = true;
-            if (!declaration.ParallelComposites.Any(p => p.CompositeStateKey == key))
+            if (!declaration.ParallelComposites.Any(p => string.Equals(p.CompositeStateKey, key, StringComparison.Ordinal)))
                 declaration.ParallelComposites.Add(new ParallelCompositeDeclaration(key, expression,
                     parallel.GetLocation()));
         }
@@ -172,7 +172,7 @@ public static class AttributeDeclarationParser
             : SyntaxValue.IdentityForExpression(semanticModel, ev, cancellationToken);
         var targetKey = SyntaxValue.IdentityForExpression(semanticModel, target, cancellationToken);
         var kind = DeclaredTransitionKind.External;
-        var kindArg = args.Value.FirstOrDefault(a => a.NameEquals?.Name.Identifier.ValueText == "Kind");
+        var kindArg = args.Value.FirstOrDefault(a => string.Equals(a.NameEquals?.Name.Identifier.ValueText, "Kind", StringComparison.Ordinal));
         if (kindArg is not null)
         {
             var kindText = kindArg.Expression.ToString();
@@ -185,10 +185,10 @@ public static class AttributeDeclarationParser
         foreach (var named in args.Value.Where(a => a.NameEquals is not null))
         {
             var name = named.NameEquals!.Name.Identifier.ValueText;
-            if (name == "Condition")
+            if (string.Equals(name, "Condition", StringComparison.Ordinal))
                 transition.Conditions.Add(new ConditionReference(
                     StringConstant(semanticModel, named.Expression, cancellationToken), null, named.GetLocation()));
-            if (name == "Behavior")
+            if (string.Equals(name, "Behavior", StringComparison.Ordinal))
                 transition.Behaviors.Add(new BehaviorReference(
                     StringConstant(semanticModel, named.Expression, cancellationToken), BehaviorPhase.Transition, null,
                     named.GetLocation()));
@@ -215,7 +215,7 @@ public static class AttributeDeclarationParser
         var owner = args.Value[0].Expression;
         var expression = SyntaxValue.ExpressionText(owner);
         var key = SyntaxValue.IdentityForExpression(semanticModel, owner, cancellationToken);
-        if (!declaration.ParallelComposites.Any(p => p.CompositeStateKey == key))
+        if (!declaration.ParallelComposites.Any(p => string.Equals(p.CompositeStateKey, key, StringComparison.Ordinal)))
             declaration.ParallelComposites.Add(new ParallelCompositeDeclaration(key, expression, attribute.GetLocation()));
         DeclarationParserHelpers.EnsureState(declaration, expression, key, attribute.GetLocation())
             .IsParallelComposite = true;
@@ -248,10 +248,10 @@ public static class AttributeDeclarationParser
         var member = args.Value[2].Expression;
         var memberExpression = SyntaxValue.ExpressionText(member);
         var memberKey = SyntaxValue.IdentityForExpression(semanticModel, member, cancellationToken);
-        var initial = args.Value.Any(a => a.NameEquals?.Name.Identifier.ValueText == "IsInitial" &&
+        var initial = args.Value.Any(a => string.Equals(a.NameEquals?.Name.Identifier.ValueText, "IsInitial", StringComparison.Ordinal) &&
                                           AdvancedDeclarationParserHelpers.BoolConstant(semanticModel, a.Expression,
                                               cancellationToken));
-        var terminal = args.Value.Any(a => a.NameEquals?.Name.Identifier.ValueText == "IsTerminal" &&
+        var terminal = args.Value.Any(a => string.Equals(a.NameEquals?.Name.Identifier.ValueText, "IsTerminal", StringComparison.Ordinal) &&
                                            AdvancedDeclarationParserHelpers.BoolConstant(semanticModel, a.Expression,
                                                cancellationToken));
         declaration.RegionMemberships.Add(new RegionMembership(memberKey, memberExpression, ownerKey, ownerExpression,

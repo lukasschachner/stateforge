@@ -55,6 +55,7 @@ class StateForge.DependencyInjection.Registration.StateMachineRegistrationCollec
   method StateMachineRegistration<TState, TEvent> GetTyped<TState, TEvent>()
 
 class StateForge.DependencyInjection.Registration.StateMachineRegistrationException : System.InvalidOperationException, System.Runtime.Serialization.ISerializable
+  ctor ()
   ctor (System.String message)
   ctor (System.String message, System.Exception innerException)
 

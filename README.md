@@ -368,6 +368,10 @@ The package does not ship database providers or retry policies. See [
 `samples/Persistence.Sample`](samples/Persistence.Sample) and [
 `docs/examples/persistence.md`](docs/examples/persistence.md).
 
+## ASP.NET Core HTTP integration
+
+`StateForge.AspNetCore` maps reusable definitions to minimal API endpoints for state reads, permitted-event discovery, event dispatch, definition metadata, and renderer-neutral graph data. Host applications provide async load/save callbacks and remain responsible for authentication, authorization, tenancy, and storage. See [`docs/examples/aspnetcore-integration.md`](docs/examples/aspnetcore-integration.md) and [`samples/AspNetCore.HttpStateMachineSample`](samples/AspNetCore.HttpStateMachineSample).
+
 ## Release validation and contributor package readiness
 
 Release-candidate validation is local and CI-friendly. It restores, builds, tests, verifies formatting, packs, and

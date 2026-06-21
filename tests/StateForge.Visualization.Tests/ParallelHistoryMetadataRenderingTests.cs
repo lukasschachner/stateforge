@@ -21,9 +21,9 @@ public sealed class ParallelHistoryMetadataRenderingTests
         Assert.True(export.Succeeded);
         Assert.NotNull(export.Graph);
 
-        Assert.Contains("history=Shallow", MermaidGraphRenderer.Render(export.Graph!));
-        Assert.Contains("history=Shallow", GraphvizDotRenderer.Render(export.Graph!));
-        Assert.Contains("history=Shallow", PlantUmlGraphRenderer.Render(export.Graph!));
+        Assert.Contains("history=Shallow", MermaidGraphRenderer.Render(export.Graph!), StringComparison.Ordinal);
+        Assert.Contains("history=Shallow", GraphvizDotRenderer.Render(export.Graph!), StringComparison.Ordinal);
+        Assert.Contains("history=Shallow", PlantUmlGraphRenderer.Render(export.Graph!), StringComparison.Ordinal);
     }
 
     private enum State

@@ -7,9 +7,9 @@ public sealed class GeneratedDefinitionGraphEquivalenceTests
     {
         var result = GeneratorTestHost.Run(TestSources.AttributeLifecycle);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains(".On(OrderEvent.Pay).GoTo(OrderState.Paid)", result.GeneratedSource);
-        Assert.Contains(".On(OrderEvent.Cancel).GoTo(OrderState.Cancelled)", result.GeneratedSource);
-        Assert.Contains(".On(OrderEvent.Ship).GoTo(OrderState.Shipped)", result.GeneratedSource);
+        Assert.Contains(".On(OrderEvent.Pay).GoTo(OrderState.Paid)", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".On(OrderEvent.Cancel).GoTo(OrderState.Cancelled)", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".On(OrderEvent.Ship).GoTo(OrderState.Shipped)", result.GeneratedSource, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -31,10 +31,10 @@ public sealed class GeneratedDefinitionGraphEquivalenceTests
         var result = GeneratorTestHost.Run(source);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("machine.ParallelComposite(S.Operational).Region", result.GeneratedSource);
-        Assert.DoesNotContain("Mermaid", result.GeneratedSource);
-        Assert.DoesNotContain("Graphviz", result.GeneratedSource);
-        Assert.DoesNotContain("PlantUML", result.GeneratedSource);
+        Assert.Contains("machine.ParallelComposite(S.Operational).Region", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("Mermaid", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("Graphviz", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("PlantUML", result.GeneratedSource, StringComparison.Ordinal);
     }
 
 }

@@ -524,7 +524,10 @@ class StateForge.Core.Execution.ActionExecutionContext<TState, TEvent>
   property TransitionDefinition<TState, TEvent> Transition {get;}
 
 class StateForge.Core.Execution.ActionExecutionException : System.Exception, System.Runtime.Serialization.ISerializable
+  ctor ()
   ctor (StateForge.Core.Definitions.ActionSummary action, System.Object owner, System.Exception innerException)
+  ctor (System.String message)
+  ctor (System.String message, System.Exception innerException)
   property StateForge.Core.Definitions.ActionSummary Action {get;}
   property StateForge.Core.Execution.TransitionLifecyclePhase Phase {get;}
   property System.Object Owner {get;}
@@ -1180,7 +1183,10 @@ class StateForge.Core.Validation.ActiveStateSnapshotValidationDiagnostic<TState>
   property TState ReferencedState {get;set;}
 
 class StateForge.Core.Validation.ActiveStateSnapshotValidationException<TState> : System.InvalidOperationException, System.Runtime.Serialization.ISerializable
+  ctor ()
   ctor (ActiveStateSnapshotValidationResult<TState> validationResult)
+  ctor (System.String message)
+  ctor (System.String message, System.Exception innerException)
   property ActiveStateSnapshotValidationResult<TState> ValidationResult {get;}
 
 class StateForge.Core.Validation.ActiveStateSnapshotValidationResult<TState>

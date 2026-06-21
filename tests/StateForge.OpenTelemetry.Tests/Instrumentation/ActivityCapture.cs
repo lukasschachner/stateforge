@@ -11,7 +11,7 @@ internal sealed class ActivityCapture : IDisposable
     {
         _listener = new ActivityListener
         {
-            ShouldListenTo = source => source.Name == sourceName,
+            ShouldListenTo = source => string.Equals(source.Name, sourceName, StringComparison.Ordinal),
             Sample = (ref _) => ActivitySamplingResult.AllDataAndRecorded,
             ActivityStopped = activity => Activities.Add(activity)
         };

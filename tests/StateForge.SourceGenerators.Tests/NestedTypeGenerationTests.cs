@@ -23,9 +23,9 @@ public sealed class NestedTypeGenerationTests
         var result = GeneratorTestHost.Run(source);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("namespace Demo", result.GeneratedSource);
-        Assert.Contains("public static partial class Outer", result.GeneratedSource);
-        Assert.Contains("public static partial class Machine", result.GeneratedSource);
-        Assert.Contains(".On(E.Go).GoTo(S.B)", result.GeneratedSource);
+        Assert.Contains("namespace Demo", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("public static partial class Outer", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("public static partial class Machine", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".On(E.Go).GoTo(S.B)", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

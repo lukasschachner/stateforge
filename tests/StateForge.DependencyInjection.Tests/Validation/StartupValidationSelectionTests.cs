@@ -11,6 +11,6 @@ public sealed class StartupValidationSelectionTests
     {
         var registrations = new StateMachineRegistrationCollection();
         var validator = new StateMachineRegistrationValidator(registrations);
-        await Assert.ThrowsAsync<StateMachineRegistrationException>(async () => await validator.ValidateAsync([StateMachineIdentity.Named<TestState, TestEvent>("missing")]));
+        await Assert.ThrowsAsync<StateMachineRegistrationException>(async () => await validator.ValidateAsync([StateMachineIdentity.Named<TestState, TestEvent>("missing")]).ConfigureAwait(false));
     }
 }

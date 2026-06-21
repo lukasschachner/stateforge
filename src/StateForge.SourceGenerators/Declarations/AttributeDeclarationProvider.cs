@@ -7,7 +7,7 @@ public static class AttributeDeclarationProvider
 {
     public static bool IsCandidate(SyntaxNode node, CancellationToken cancellationToken)
     {
-        return node is TypeDeclarationSyntax type && type.Modifiers.Any(m => m.ValueText == "partial") &&
+        return node is TypeDeclarationSyntax type && type.Modifiers.Any(m => string.Equals(m.ValueText, "partial", StringComparison.Ordinal)) &&
                type.AttributeLists.Count > 0;
     }
 

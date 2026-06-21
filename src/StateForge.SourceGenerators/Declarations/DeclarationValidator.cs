@@ -33,7 +33,7 @@ public static class DeclarationValidator
     private static void CheckDuplicates<T>(IEnumerable<T> items, Func<T, string> key, Func<T, Location?> location,
         string kind, DiagnosticReporter reporter)
     {
-        foreach (var group in items.GroupBy(key).Where(g => g.Count() > 1))
+        foreach (var group in items.GroupBy(key, StringComparer.Ordinal).Where(g => g.Count() > 1))
         {
             var first = group.First();
             reporter.Duplicate(kind, group.Key, location(first), group.Skip(1).Select(location));
@@ -43,7 +43,7 @@ public static class DeclarationValidator
     private static void CheckGeneratedMemberConflicts(MachineDeclaration declaration, DiagnosticReporter reporter)
     {
         foreach (var member in declaration.ContainingType.GetMembers())
-            if (GeneratedMemberCatalog.RequiredMemberNames.Contains(member.Name))
+            if (GeneratedMemberCatalog.RequiredMemberNames.Contains(member.Name, StringComparer.Ordinal))
                 reporter.NameConflict(member.Name, member.Locations.FirstOrDefault() ?? declaration.SourceLocation);
     }
 }

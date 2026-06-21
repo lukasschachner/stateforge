@@ -206,7 +206,7 @@ public sealed class StateMachineRuntime<TState, TEvent> : IAsyncDisposable
                 .ConfigureAwait(false);
             if (!outcome.Committed) return outcome;
 
-            var regionDefinition = Definition.GetParallelRegions(owner).First(r => r.RegionId == region.RegionId);
+            var regionDefinition = Definition.GetParallelRegions(owner).First(r => string.Equals(r.RegionId, region.RegionId, StringComparison.Ordinal));
             entries[region.RegionId] = new ActiveRegionEntry<TState>(region.RegionId, region.RegionName,
                 outcome.ResultingState, Definition.GetActiveStatePath(outcome.ResultingState),
                 regionDefinition.TerminalStates.Contains(outcome.ResultingState, EqualityComparer<TState>.Default));

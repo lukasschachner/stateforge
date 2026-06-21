@@ -10,6 +10,6 @@ public sealed class SafeDiagnosticContentTests
     {
         Assert.Equal("[redacted]", SafeDiagnosticFormatter.SafeValue("password=abc"));
         var safe = SafeDiagnosticFormatter.SafeValue(new string('x', 200), new StateMachineLoggingOptions { MaxMetadataValueLength = 32 });
-        Assert.EndsWith("…", safe);
+        Assert.EndsWith("…", safe, StringComparison.Ordinal);
     }
 }

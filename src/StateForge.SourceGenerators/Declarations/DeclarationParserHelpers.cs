@@ -8,7 +8,7 @@ internal static class DeclarationParserHelpers
     public static DeclaredState EnsureState(MachineDeclaration declaration, string expression, string key,
         Location? location)
     {
-        var state = declaration.States.FirstOrDefault(s => s.IdentityKey == key);
+        var state = declaration.States.FirstOrDefault(s => string.Equals(s.IdentityKey, key, StringComparison.Ordinal));
         if (state is not null) return state;
 
         state = new DeclaredState(expression, expression, key,

@@ -25,7 +25,7 @@ internal static class EntityFrameworkCorePersistenceTestDomain
             instanceId,
             definitionId,
             state,
-            PersistenceVersion.From(version, version.ToString()),
+            PersistenceVersion.From(version, version.ToString(System.Globalization.CultureInfo.InvariantCulture)),
             properties);
     }
 }

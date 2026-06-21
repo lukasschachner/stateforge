@@ -22,7 +22,7 @@ public sealed class AdvancedDeclarationDiagnosticTests
         var diagnostic = Assert.Single(GeneratorTestHost.Run(source).GeneratorDiagnostics("SMG009"));
         Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
         Assert.NotEqual(Location.None, diagnostic.Location);
-        Assert.Contains("Billing", diagnostic.GetMessage());
+        Assert.Contains("Billing", diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -60,7 +60,7 @@ public sealed class AdvancedDeclarationDiagnosticTests
 
         var diagnostic = Assert.Single(GeneratorTestHost.Run(source).GeneratorDiagnostics("SMG011"));
         Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
-        Assert.DoesNotContain(System.Environment.CurrentDirectory, diagnostic.GetMessage());
+        Assert.DoesNotContain(System.Environment.CurrentDirectory, diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -77,7 +77,7 @@ public sealed class AdvancedDeclarationDiagnosticTests
 
         var diagnostic = Assert.Single(GeneratorTestHost.Run(source).GeneratorDiagnostics("SMG012"));
         Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
-        Assert.Contains("Operational", diagnostic.GetMessage());
+        Assert.Contains("Operational", diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -111,6 +111,6 @@ public sealed class AdvancedDeclarationDiagnosticTests
 
         var diagnostic = Assert.Single(GeneratorTestHost.Run(source).GeneratorDiagnostics("SMG014"));
         Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
-        Assert.Contains("terminal", diagnostic.GetMessage());
+        Assert.Contains("terminal", diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 }

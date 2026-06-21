@@ -6,7 +6,7 @@ internal static class Program
     private static async Task Main()
     {
         var definition = GeneratedOrderMachine.Definition;
-        var outcome = await GeneratedOrderMachine.ApplyOrderEvent_PayAsync(OrderState.Created);
+        var outcome = await GeneratedOrderMachine.ApplyOrderEvent_PayAsync(OrderState.Created).ConfigureAwait(false);
         if (outcome.Category != TransitionOutcomeCategory.Success)
             throw new InvalidOperationException(outcome.Diagnostics.Summary);
 
@@ -16,11 +16,11 @@ internal static class Program
             throw new InvalidOperationException(string.Join("; ", advancedValidation.Errors.Select(e => e.Message)));
 
         var advancedRuntime = advancedDefinition.CreateRuntime(OrderState.Created);
-        await advancedRuntime.ApplyAsync(OrderEvent.Start);
+        await advancedRuntime.ApplyAsync(OrderEvent.Start).ConfigureAwait(false);
         Console.WriteLine("Advanced initial regions: " + FormatRegions(advancedRuntime));
-        await advancedRuntime.ApplyAsync(OrderEvent.Picked);
+        await advancedRuntime.ApplyAsync(OrderEvent.Picked).ConfigureAwait(false);
         Console.WriteLine("After fulfillment: " + FormatRegions(advancedRuntime));
-        await advancedRuntime.ApplyAsync(OrderEvent.Pay);
+        await advancedRuntime.ApplyAsync(OrderEvent.Pay).ConfigureAwait(false);
         Console.WriteLine("After billing: " + FormatRegions(advancedRuntime));
 
         Console.WriteLine($"Source generator sample completed: {outcome.ResultingState}; advanced states: {advancedDefinition.States.Count}; metadata entries: {GeneratedOrderMachine.GeneratedMetadata.Count}; graph entries: {GeneratedOrderMachine.GeneratedGraph.Count}");

@@ -7,7 +7,7 @@ public sealed class OpenTelemetryPackageBoundaryTests
     [Fact]
     public void OpenTelemetryDependsOnCoreOnlyAndNoForbiddenPackages()
     {
-        var project = PackableProject.All.Single(p => p.Name == "OpenTelemetry");
+        var project = PackableProject.All.Single(p => string.Equals(p.Name, "OpenTelemetry", StringComparison.Ordinal));
         var rule = PackageBoundaryRules.Load()[project.PackageId];
 
         Assert.Empty(ProjectFileAssertions.PackageReferences(project.ProjectPath));
@@ -19,7 +19,7 @@ public sealed class OpenTelemetryPackageBoundaryTests
     [Fact]
     public void OpenTelemetryPackageHasNoForbiddenFilesWhenArtifactExists()
     {
-        var project = PackableProject.All.Single(p => p.Name == "OpenTelemetry");
+        var project = PackableProject.All.Single(p => string.Equals(p.Name, "OpenTelemetry", StringComparison.Ordinal));
         var package = ReleaseArtifactLocator.FindPackage(project);
         if (package is null) return;
         PackageBoundaryRules.AssertNoForbiddenFiles(PackageArchiveInspector.Inspect(package).Files,

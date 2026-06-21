@@ -25,16 +25,16 @@ internal static class Program
                 .Terminal();
         });
 
-        var success = await definition.ApplyAsync(OrderState.Created, new Pay("PAY-1001"));
+        var success = await definition.ApplyAsync(OrderState.Created, new Pay("PAY-1001")).ConfigureAwait(false);
         Console.WriteLine($"Outcome: {success.Category}; state: {success.ResultingState}");
         Console.WriteLine("Action log: " + string.Join(" -> ", log));
 
-        var failure = await definition.ApplyAsync(OrderState.Created, new FailPayment());
+        var failure = await definition.ApplyAsync(OrderState.Created, new FailPayment()).ConfigureAwait(false);
         Console.WriteLine(
             $"Failure outcome: {failure.Category}; committed: {failure.Committed}; state: {failure.ResultingState}; diagnostics: {failure.Diagnostics.Summary}");
 
         using var cts = new CancellationTokenSource();
-        var cancelled = await definition.ApplyAsync(OrderState.Created, new CancelPayment(), cts.Token);
+        var cancelled = await definition.ApplyAsync(OrderState.Created, new CancelPayment(), cts.Token).ConfigureAwait(false);
         Console.WriteLine(
             $"Cancellation outcome: {cancelled.Category}; committed: {cancelled.Committed}; state: {cancelled.ResultingState}");
     }

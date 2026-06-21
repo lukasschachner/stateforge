@@ -113,7 +113,7 @@ public sealed class DiagnosticReporter
 
     public void ReportTo(SourceProductionContext context)
     {
-        foreach (var diagnostic in _diagnostics.OrderBy(d => d.Id)
+        foreach (var diagnostic in _diagnostics.OrderBy(d => d.Id, StringComparer.Ordinal)
                      .ThenBy(d => d.Location?.GetLineSpan().Path, StringComparer.Ordinal)
                      .ThenBy(d => d.Location?.GetLineSpan().StartLinePosition.Line ?? 0)
                      .ThenBy(d => d.Location?.GetLineSpan().StartLinePosition.Character ?? 0))

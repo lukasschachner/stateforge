@@ -47,14 +47,14 @@ public static class DslDeclarationParser
     private static void ParseExpression(ExpressionSyntax expression, string parameterName, SemanticModel semanticModel,
         MachineDeclaration declaration, DiagnosticReporter reporter, CancellationToken cancellationToken)
     {
-        if (!TryFlatten(expression, out var root, out var calls) || root != parameterName || calls.Count == 0)
+        if (!TryFlatten(expression, out var root, out var calls) || !string.Equals(root, parameterName, StringComparison.Ordinal) || calls.Count == 0)
         {
             reporter.UnsupportedDsl(expression.ToString(), expression.GetLocation());
             return;
         }
 
         var transitionParser = new DslTransitionParser(semanticModel, cancellationToken);
-        if (calls[0].Name == "WithMetadata" && calls[0].Arguments.Count >= 2)
+        if (string.Equals(calls[0].Name, "WithMetadata", StringComparison.Ordinal) && calls[0].Arguments.Count >= 2)
         {
             declaration.Metadata.Add(new MetadataEntry(
                 StringConstant(semanticModel, calls[0].Arguments[0], cancellationToken),
@@ -62,7 +62,7 @@ public static class DslDeclarationParser
             return;
         }
 
-        if (calls[0].Name != "State" || calls[0].Arguments.Count != 1)
+        if (!string.Equals(calls[0].Name, "State", StringComparison.Ordinal) || calls[0].Arguments.Count != 1)
         {
             reporter.UnsupportedDsl(calls[0].Name, calls[0].Location);
             return;
@@ -71,7 +71,7 @@ public static class DslDeclarationParser
         var stateExpr = calls[0].Arguments[0];
         var stateKey = transitionParser.Identity(stateExpr);
         var stateText = transitionParser.Text(stateExpr);
-        var state = declaration.States.FirstOrDefault(s => s.IdentityKey == stateKey);
+        var state = declaration.States.FirstOrDefault(s => string.Equals(s.IdentityKey, stateKey, StringComparison.Ordinal));
         if (state is null)
         {
             state = new DeclaredState(stateText, stateText, stateKey,
@@ -151,7 +151,7 @@ public static class DslDeclarationParser
                     break;
                 case "ParallelComposite" when pendingEventKey is null:
                     state.IsParallelComposite = true;
-                    if (!declaration.ParallelComposites.Any(p => p.CompositeStateKey == stateKey))
+                    if (!declaration.ParallelComposites.Any(p => string.Equals(p.CompositeStateKey, stateKey, StringComparison.Ordinal)))
                         declaration.ParallelComposites.Add(new ParallelCompositeDeclaration(stateKey, stateText,
                             call.Location));
                     break;
@@ -168,7 +168,7 @@ public static class DslDeclarationParser
                     break;
                 case "Region" when pendingEventKey is null && call.Arguments.Count >= 1:
                     state.IsParallelComposite = true;
-                    if (!declaration.ParallelComposites.Any(p => p.CompositeStateKey == stateKey))
+                    if (!declaration.ParallelComposites.Any(p => string.Equals(p.CompositeStateKey, stateKey, StringComparison.Ordinal)))
                         declaration.ParallelComposites.Add(new ParallelCompositeDeclaration(stateKey, stateText,
                             call.Location));
                     currentRegionOwnerKey = stateKey;
@@ -223,7 +223,7 @@ public static class DslDeclarationParser
                     var payloadEvent = new DeclaredEvent(eventType, DeclaredEventKind.PayloadType, pendingEventKey,
                         GeneratedNameHelper.IdentifierFromExpression(eventType, "Event_"), null, eventType,
                         call.Location);
-                    if (!declaration.Events.Any(e => e.IdentityKey == pendingEventKey))
+                    if (!declaration.Events.Any(e => string.Equals(e.IdentityKey, pendingEventKey, StringComparison.Ordinal)))
                         declaration.Events.Add(payloadEvent);
                     Reset(ref conditions, ref behaviors, ref transitionMetadata);
                     break;
@@ -233,7 +233,7 @@ public static class DslDeclarationParser
                     var valueEvent = new DeclaredEvent(eventText, DeclaredEventKind.Value, pendingEventKey,
                         GeneratedNameHelper.IdentifierFromExpression(eventText, "Event_"), eventText, null,
                         call.Location);
-                    if (!declaration.Events.Any(e => e.IdentityKey == pendingEventKey))
+                    if (!declaration.Events.Any(e => string.Equals(e.IdentityKey, pendingEventKey, StringComparison.Ordinal)))
                         declaration.Events.Add(valueEvent);
                     Reset(ref conditions, ref behaviors, ref transitionMetadata);
                     break;
@@ -296,7 +296,7 @@ public static class DslDeclarationParser
         IEnumerable<MetadataEntry> metadata)
     {
         var targetKey = parser.Identity(target);
-        if (!declaration.States.Any(s => s.IdentityKey == targetKey))
+        if (!declaration.States.Any(s => string.Equals(s.IdentityKey, targetKey, StringComparison.Ordinal)))
         {
             var text = parser.Text(target);
             declaration.States.Add(new DeclaredState(text, text, targetKey,

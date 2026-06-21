@@ -9,6 +9,6 @@ public sealed class OpenTelemetryInstrumentationSampleTests
     {
         Assert.Contains("OpenTelemetry instrumentation sample completed",
             CommandRunner.Run("dotnet",
-                "run --project samples/OpenTelemetry.InstrumentationSample/OpenTelemetry.InstrumentationSample.csproj --configuration Release --no-build"));
+                "run --project samples/OpenTelemetry.InstrumentationSample/OpenTelemetry.InstrumentationSample.csproj --configuration Release --no-build"), StringComparison.Ordinal);
     }
 }

@@ -7,7 +7,7 @@ public sealed class PersistencePropertyBag : IReadOnlyDictionary<string, object?
 {
     private readonly IReadOnlyDictionary<string, object?> _items;
 
-    public PersistencePropertyBag() : this(new Dictionary<string, object?>())
+    public PersistencePropertyBag() : this(new Dictionary<string, object?>(StringComparer.Ordinal))
     {
     }
 

@@ -21,7 +21,7 @@ public sealed class GeneratedAdvancedHierarchyRuntimeTests
         var result = GeneratorTestHost.Run(source);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("StateMachineDefinition<global::S, global::E>.Create(machine =>", result.GeneratedSource);
-        Assert.Contains(".On(E.Finish).GoTo(S.Done)", result.GeneratedSource);
+        Assert.Contains("StateMachineDefinition<global::S, global::E>.Create(machine =>", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".On(E.Finish).GoTo(S.Done)", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

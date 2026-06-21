@@ -19,7 +19,7 @@ public sealed class TransitionPreviewGuardEvaluationTests
             builder.State(PreviewState.Review);
         });
         using var cts = new CancellationTokenSource();
-        cts.Cancel();
+        await cts.CancelAsync();
 
         var preview = await definition.PreviewAsync(ActiveStateShape<PreviewState>.Single(PreviewState.Draft),
             new PreviewSubmit(), cts.Token);

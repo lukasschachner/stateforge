@@ -111,3 +111,7 @@ ASVS remains not applicable. The feature adds in-process library adapters only a
 ## Feature 023 efcore persistence adapter
 
 ASVS remains not applicable. The adapter is an in-process persistence package and introduces no web/API/auth/session surface.
+
+## ASP.NET Core HTTP integration ASVS Level 1 evidence (2026-05-17)
+
+This feature introduces HTTP API endpoints and is assessed at ASVS Level 1 for library-owned surfaces. Input parsing, route binding, status mapping, and exception disclosure are covered by adapter tests. Authentication, authorization, session management, TLS, deployment hardening, and rate limiting are host-application controls and are documented as delegated responsibilities.

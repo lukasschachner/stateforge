@@ -12,9 +12,11 @@ var dbOptions = new DbContextOptionsBuilder<SampleDbContext>()
     .UseInMemoryDatabase("orders-sample")
     .Options;
 
-await using var dbContext = new SampleDbContext(dbOptions);
+var dbContext = new SampleDbContext(dbOptions);
 
-var storeOptions = new StateForgeEntityFrameworkCoreOptions<Order>
+await using (dbContext.ConfigureAwait(false))
+{
+    var storeOptions = new StateForgeEntityFrameworkCoreOptions<Order>
 {
     SnapshotSetResolver = ctx => ((SampleDbContext)ctx).Snapshots,
     StateValueConverter = StateValueConverters.CreateDefault<Order>(),
@@ -74,6 +76,7 @@ var staleResult = await store.SaveAsync(
     proposedSnapshot: new StateSnapshot<Order>(InstanceId, DefinitionId, loadedOrder, PersistenceVersion.From(1L)));
 
 Console.WriteLine($"Stale write result: {staleResult.Category}");
+}
 
 internal sealed class SampleDbContext : DbContext
 {

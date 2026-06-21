@@ -28,9 +28,9 @@ public class ActionSummaryRenderingTests
         var plantUml = PlantUmlGraphRenderer.Render(graph, new PlantUmlRenderOptions { IncludeMetadata = true });
 
         Assert.Equal(0, calls);
-        Assert.Contains("exit created", mermaid);
-        Assert.Contains("transition pay", graphviz);
-        Assert.Contains("entry paid", plantUml);
+        Assert.Contains("exit created", mermaid, StringComparison.Ordinal);
+        Assert.Contains("transition pay", graphviz, StringComparison.Ordinal);
+        Assert.Contains("entry paid", plantUml, StringComparison.Ordinal);
     }
 
     private enum ActionState

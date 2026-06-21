@@ -88,7 +88,7 @@ public static class DeclarationNormalizer
     private static CompositeDeclaration MergeComposite(MachineDeclaration declaration, string key, string expression,
         Microsoft.CodeAnalysis.Location? location)
     {
-        var existing = declaration.Composites.FirstOrDefault(c => c.CompositeStateKey == key);
+        var existing = declaration.Composites.FirstOrDefault(c => string.Equals(c.CompositeStateKey, key, StringComparison.Ordinal));
         if (existing is not null) return existing;
         var composite = new CompositeDeclaration(key, expression, location);
         declaration.Composites.Add(composite);
@@ -100,15 +100,14 @@ public static class DeclarationNormalizer
     {
         var state = EnsureState(declaration, expression, key, location);
         state.IsParallelComposite = true;
-        if (declaration.ParallelComposites.Any(p => p.CompositeStateKey == key)) return;
+        if (declaration.ParallelComposites.Any(p => string.Equals(p.CompositeStateKey, key, StringComparison.Ordinal))) return;
         declaration.ParallelComposites.Add(new ParallelCompositeDeclaration(key, expression, location));
     }
 
     private static RegionDeclaration EnsureRegion(MachineDeclaration declaration, string ownerKey, string ownerExpression,
         string name, bool isExplicit, Microsoft.CodeAnalysis.Location? location)
     {
-        var existing = declaration.Regions.FirstOrDefault(r =>
-            r.OwnerCompositeStateKey == ownerKey && string.Equals(r.RegionName, name, StringComparison.Ordinal));
+        var existing = declaration.Regions.FirstOrDefault(r => string.Equals(r.OwnerCompositeStateKey, ownerKey, StringComparison.Ordinal) && string.Equals(r.RegionName, name, StringComparison.Ordinal));
         if (existing is not null) return existing;
         var region = new RegionDeclaration(ownerKey, ownerExpression, name, declaration.Regions.Count, isExplicit,
             location);

@@ -16,7 +16,7 @@ internal sealed class MetricCapture : IDisposable
     {
         _listener.InstrumentPublished = (instrument, listener) =>
         {
-            if (instrument.Meter.Name == meterName) listener.EnableMeasurementEvents(instrument);
+            if (string.Equals(instrument.Meter.Name, meterName, StringComparison.Ordinal)) listener.EnableMeasurementEvents(instrument);
         };
         _listener.SetMeasurementEventCallback<long>((instrument, value, tags, _) =>
             Measurements.Add(new CapturedMeasurement(instrument.Name, value, ToDictionary(tags))));

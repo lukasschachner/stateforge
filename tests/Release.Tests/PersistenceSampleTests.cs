@@ -9,6 +9,6 @@ public sealed class PersistenceSampleTests
     {
         Assert.Contains("Persistence sample completed",
             CommandRunner.Run("dotnet",
-                "run --project samples/Persistence.Sample/Persistence.Sample.csproj --configuration Release --no-build"));
+                "run --project samples/Persistence.Sample/Persistence.Sample.csproj --configuration Release --no-build"), StringComparison.Ordinal);
     }
 }

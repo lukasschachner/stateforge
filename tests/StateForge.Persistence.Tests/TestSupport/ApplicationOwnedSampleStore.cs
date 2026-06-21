@@ -53,7 +53,7 @@ internal sealed class ApplicationOwnedSampleStore : IStateSnapshotStore<OrderSta
     {
         var text = version.Value.ToString();
         if (text is not null && text.StartsWith("v", StringComparison.Ordinal) &&
-            int.TryParse(text[1..], out var number)) return PersistenceVersion.From($"v{number + 1}");
+            int.TryParse(text[1..], System.Globalization.CultureInfo.InvariantCulture, out var number)) return PersistenceVersion.From($"v{number + 1}");
 
         return PersistenceVersion.From(Guid.NewGuid().ToString("N"));
     }

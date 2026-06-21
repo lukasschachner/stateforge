@@ -18,3 +18,5 @@ Thumbs.db
 .pi/
 .specify/
 specs/
+
+*.lscache

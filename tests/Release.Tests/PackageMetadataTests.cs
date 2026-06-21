@@ -9,7 +9,7 @@ public sealed class PackageMetadataTests
     {
         Assert.Equal(
         [
-            "Core", "DependencyInjection", "Logging", "SourceGenerators", "Persistence", "Persistence.EntityFrameworkCore", "OpenTelemetry", "Visualization.Mermaid",
+            "Core", "DependencyInjection", "Logging", "SourceGenerators", "Persistence", "Persistence.EntityFrameworkCore", "OpenTelemetry", "AspNetCore", "Visualization.Mermaid",
             "Visualization.Graphviz", "Visualization.PlantUML"
         ], PackableProject.All.Select(p => p.Name).ToArray());
     }
@@ -25,6 +25,7 @@ public sealed class PackageMetadataTests
         var expectedTitleFragment = project.Name switch
         {
             "SourceGenerators" => "Source Generators",
+            "AspNetCore" => "ASP.NET Core",
             var name when name.StartsWith("Visualization.", StringComparison.Ordinal) => name
                 .Split('.', StringSplitOptions.RemoveEmptyEntries).Last(),
             _ => project.Name

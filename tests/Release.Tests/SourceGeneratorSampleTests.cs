@@ -9,6 +9,6 @@ public sealed class SourceGeneratorSampleTests
     {
         Assert.Contains("Source generator sample completed",
             CommandRunner.Run("dotnet",
-                "run --project samples/SourceGenerators.Sample/SourceGenerators.Sample.csproj --configuration Release --no-build"));
+                "run --project samples/SourceGenerators.Sample/SourceGenerators.Sample.csproj --configuration Release --no-build"), StringComparison.Ordinal);
     }
 }

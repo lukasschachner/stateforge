@@ -24,7 +24,7 @@ public sealed class StateForgeEntityFrameworkCoreOptions<TState>
     /// <summary>
     /// Expected version numeric value that signals create semantics.
     /// </summary>
-    public long CreateExpectedVersion { get; set; } = 0;
+    public long CreateExpectedVersion { get; set; }
 
     public void Validate()
     {

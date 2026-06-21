@@ -1,0 +1,166 @@
+# Public API snapshot for StateForge.AspNetCore
+static class StateForge.AspNetCore.DependencyInjection.StateForgeAspNetCoreServiceCollectionExtensions
+  method Microsoft.Extensions.DependencyInjection.IServiceCollection AddStateForgeAspNetCore(Microsoft.Extensions.DependencyInjection.IServiceCollection services, System.Action<StateForge.AspNetCore.StateForgeAspNetCoreOptions> configure)
+
+class StateForge.AspNetCore.Dtos.ActiveRegionSnapshotDto<TState> : IEquatable<StateForge.AspNetCore.Dtos.ActiveRegionSnapshotDto<TState>>
+  ctor (System.String RegionId, System.String RegionName, TState ActiveState, IReadOnlyList<TState> ActivePath, System.Boolean IsTerminal)
+  property IReadOnlyList<TState> ActivePath {get;set;}
+  property System.Boolean IsTerminal {get;set;}
+  property System.String RegionId {get;set;}
+  property System.String RegionName {get;set;}
+  property TState ActiveState {get;set;}
+
+class StateForge.AspNetCore.Dtos.ActiveStateSnapshotDto<TState> : IEquatable<StateForge.AspNetCore.Dtos.ActiveStateSnapshotDto<TState>>
+  ctor (System.String Kind, TState ActiveState, IReadOnlyList<TState> ActivePath, TState OwningCompositeState, IReadOnlyList<ActiveRegionSnapshotDto<TState>> Regions, System.Int64 Sequence, System.String DefinitionFingerprint)
+  property IReadOnlyList<ActiveRegionSnapshotDto<TState>> Regions {get;set;}
+  property IReadOnlyList<TState> ActivePath {get;set;}
+  property System.Int64 Sequence {get;set;}
+  property System.String DefinitionFingerprint {get;set;}
+  property System.String Kind {get;set;}
+  property TState ActiveState {get;set;}
+  property TState OwningCompositeState {get;set;}
+
+class StateForge.AspNetCore.Dtos.DispatchEventRequest<TEvent>
+  ctor ()
+  property System.Collections.Generic.IDictionary<System.String, System.Text.Json.JsonElement> Metadata {get;set;}
+  property System.String CorrelationId {get;set;}
+  property TEvent Event {get;set;}
+
+class StateForge.AspNetCore.Dtos.DispatchEventResponse<TState, TEvent> : IEquatable<StateForge.AspNetCore.Dtos.DispatchEventResponse<TState, TEvent>>
+  ctor (System.Boolean Accepted, TEvent Event, System.String Outcome, ActiveStateSnapshotDto<TState> From, ActiveStateSnapshotDto<TState> To, System.DateTimeOffset TimestampUtc, System.Collections.Generic.IReadOnlyList<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> Diagnostics)
+  property ActiveStateSnapshotDto<TState> From {get;set;}
+  property ActiveStateSnapshotDto<TState> To {get;set;}
+  property System.Boolean Accepted {get;set;}
+  property System.Collections.Generic.IReadOnlyList<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> Diagnostics {get;set;}
+  property System.DateTimeOffset TimestampUtc {get;set;}
+  property System.String Outcome {get;set;}
+  property TEvent Event {get;set;}
+
+class StateForge.AspNetCore.Dtos.GraphEdgeDto<TState> : IEquatable<StateForge.AspNetCore.Dtos.GraphEdgeDto<TState>>
+  ctor (System.String Id, System.String SourceNodeId, System.String TargetNodeId, TState SourceState, TState TargetState, System.String Event, System.String Label)
+  property System.String Event {get;set;}
+  property System.String Id {get;set;}
+  property System.String Label {get;set;}
+  property System.String SourceNodeId {get;set;}
+  property System.String TargetNodeId {get;set;}
+  property TState SourceState {get;set;}
+  property TState TargetState {get;set;}
+
+class StateForge.AspNetCore.Dtos.GraphNodeDto<TState> : IEquatable<StateForge.AspNetCore.Dtos.GraphNodeDto<TState>>
+  ctor (System.String Id, TState State, System.String Label, System.Boolean IsTerminal)
+  property System.Boolean IsTerminal {get;set;}
+  property System.String Id {get;set;}
+  property System.String Label {get;set;}
+  property TState State {get;set;}
+
+class StateForge.AspNetCore.Dtos.PermittedEventDto : System.IEquatable<StateForge.AspNetCore.Dtos.PermittedEventDto>
+  ctor (System.String Event, System.String DisplayName)
+  property System.String DisplayName {get;set;}
+  property System.String Event {get;set;}
+
+class StateForge.AspNetCore.Dtos.StateMachineDefinitionResponse<TState> : IEquatable<StateForge.AspNetCore.Dtos.StateMachineDefinitionResponse<TState>>
+  ctor (System.String DefinitionId, IReadOnlyList<TState> States, System.Collections.Generic.IReadOnlyList<System.String> Events, IReadOnlyList<TransitionDto<TState>> Transitions, System.Collections.Generic.IReadOnlyDictionary<System.String, System.Object> Metadata, System.Collections.Generic.IReadOnlyDictionary<System.String, System.Boolean> Capabilities)
+  property IReadOnlyList<TState> States {get;set;}
+  property IReadOnlyList<TransitionDto<TState>> Transitions {get;set;}
+  property System.Collections.Generic.IReadOnlyDictionary<System.String, System.Boolean> Capabilities {get;set;}
+  property System.Collections.Generic.IReadOnlyDictionary<System.String, System.Object> Metadata {get;set;}
+  property System.Collections.Generic.IReadOnlyList<System.String> Events {get;set;}
+  property System.String DefinitionId {get;set;}
+
+class StateForge.AspNetCore.Dtos.StateMachineGraphResponse<TState, TEvent> : IEquatable<StateForge.AspNetCore.Dtos.StateMachineGraphResponse<TState, TEvent>>
+  ctor (IReadOnlyList<GraphNodeDto<TState>> Nodes, IReadOnlyList<GraphEdgeDto<TState>> Edges, System.Collections.Generic.IReadOnlyDictionary<System.String, System.Object> Metadata)
+  property IReadOnlyList<GraphEdgeDto<TState>> Edges {get;set;}
+  property IReadOnlyList<GraphNodeDto<TState>> Nodes {get;set;}
+  property System.Collections.Generic.IReadOnlyDictionary<System.String, System.Object> Metadata {get;set;}
+
+class StateForge.AspNetCore.Dtos.StateMachinePermittedEventsResponse<TState> : IEquatable<StateForge.AspNetCore.Dtos.StateMachinePermittedEventsResponse<TState>>
+  ctor (System.String EntityId, ActiveStateSnapshotDto<TState> Snapshot, System.Collections.Generic.IReadOnlyList<StateForge.AspNetCore.Dtos.PermittedEventDto> Events)
+  property ActiveStateSnapshotDto<TState> Snapshot {get;set;}
+  property System.Collections.Generic.IReadOnlyList<StateForge.AspNetCore.Dtos.PermittedEventDto> Events {get;set;}
+  property System.String EntityId {get;set;}
+
+class StateForge.AspNetCore.Dtos.StateMachineStateResponse<TState> : IEquatable<StateForge.AspNetCore.Dtos.StateMachineStateResponse<TState>>
+  ctor (System.String EntityId, ActiveStateSnapshotDto<TState> Snapshot, System.String Version)
+  property ActiveStateSnapshotDto<TState> Snapshot {get;set;}
+  property System.String EntityId {get;set;}
+  property System.String Version {get;set;}
+
+class StateForge.AspNetCore.Dtos.TransitionDto<TState> : IEquatable<StateForge.AspNetCore.Dtos.TransitionDto<TState>>
+  ctor (TState SourceState, TState TargetState, System.String Event, System.String Kind)
+  property System.String Event {get;set;}
+  property System.String Kind {get;set;}
+  property TState SourceState {get;set;}
+  property TState TargetState {get;set;}
+
+interface StateForge.AspNetCore.Execution.IStateMachineHttpClock
+  property System.DateTimeOffset UtcNow {get;}
+
+class StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic : System.IEquatable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic>
+  ctor (System.String Code, System.String Message, System.Boolean SafeToExpose)
+  property System.Boolean SafeToExpose {get;set;}
+  property System.String Code {get;set;}
+  property System.String Message {get;set;}
+
+class StateForge.AspNetCore.Execution.StateMachineHttpLoadResult<TState>
+  property ActiveStateSnapshot<TState> Snapshot {get;}
+  property StateForge.AspNetCore.Execution.StateMachineHttpLoadStatus Status {get;}
+  property System.Collections.Generic.IReadOnlyList<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> Diagnostics {get;}
+  property System.String Version {get;}
+  method StateForge.AspNetCore.Execution.StateMachineHttpLoadResult<TState> Failure(System.Collections.Generic.IEnumerable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> diagnostics)
+  method StateForge.AspNetCore.Execution.StateMachineHttpLoadResult<TState> InvalidSnapshot(System.Collections.Generic.IEnumerable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> diagnostics)
+  method StateForge.AspNetCore.Execution.StateMachineHttpLoadResult<TState> Loaded(ActiveStateSnapshot<TState> snapshot, System.String version, System.Collections.Generic.IEnumerable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> diagnostics)
+  method StateForge.AspNetCore.Execution.StateMachineHttpLoadResult<TState> Missing(System.Collections.Generic.IEnumerable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> diagnostics)
+
+enum StateForge.AspNetCore.Execution.StateMachineHttpLoadStatus : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  field StateForge.AspNetCore.Execution.StateMachineHttpLoadStatus Failure
+  field StateForge.AspNetCore.Execution.StateMachineHttpLoadStatus InvalidSnapshot
+  field StateForge.AspNetCore.Execution.StateMachineHttpLoadStatus Loaded
+  field StateForge.AspNetCore.Execution.StateMachineHttpLoadStatus Missing
+  enum Failure
+  enum InvalidSnapshot
+  enum Loaded
+  enum Missing
+
+class StateForge.AspNetCore.Execution.StateMachineHttpSaveRequest<TState, TEvent> : IEquatable<StateForge.AspNetCore.Execution.StateMachineHttpSaveRequest<TState, TEvent>>
+  ctor (ActiveStateSnapshot<TState> Snapshot, System.String ExpectedVersion, TEvent Event, System.Collections.Generic.IReadOnlyDictionary<System.String, System.Object> Metadata)
+  property ActiveStateSnapshot<TState> Snapshot {get;set;}
+  property System.Collections.Generic.IReadOnlyDictionary<System.String, System.Object> Metadata {get;set;}
+  property System.String ExpectedVersion {get;set;}
+  property TEvent Event {get;set;}
+
+class StateForge.AspNetCore.Execution.StateMachineHttpSaveResult<TState>
+  property ActiveStateSnapshot<TState> Snapshot {get;}
+  property StateForge.AspNetCore.Execution.StateMachineHttpSaveStatus Status {get;}
+  property System.Collections.Generic.IReadOnlyList<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> Diagnostics {get;}
+  property System.String Version {get;}
+  method StateForge.AspNetCore.Execution.StateMachineHttpSaveResult<TState> ConcurrencyConflict(System.Collections.Generic.IEnumerable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> diagnostics)
+  method StateForge.AspNetCore.Execution.StateMachineHttpSaveResult<TState> Failure(System.Collections.Generic.IEnumerable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> diagnostics)
+  method StateForge.AspNetCore.Execution.StateMachineHttpSaveResult<TState> Saved(ActiveStateSnapshot<TState> snapshot, System.String version, System.Collections.Generic.IEnumerable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> diagnostics)
+  method StateForge.AspNetCore.Execution.StateMachineHttpSaveResult<TState> ValidationFailure(System.Collections.Generic.IEnumerable<StateForge.AspNetCore.Execution.StateMachineHttpDiagnostic> diagnostics)
+
+enum StateForge.AspNetCore.Execution.StateMachineHttpSaveStatus : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
+  field StateForge.AspNetCore.Execution.StateMachineHttpSaveStatus ConcurrencyConflict
+  field StateForge.AspNetCore.Execution.StateMachineHttpSaveStatus Failure
+  field StateForge.AspNetCore.Execution.StateMachineHttpSaveStatus Saved
+  field StateForge.AspNetCore.Execution.StateMachineHttpSaveStatus ValidationFailure
+  enum ConcurrencyConflict
+  enum Failure
+  enum Saved
+  enum ValidationFailure
+
+class StateForge.AspNetCore.Routing.StateMachineEndpointOptions<TState, TEvent, TEntityId>
+  ctor ()
+  property System.Boolean MapDefinitionEndpoints {get;set;}
+  property System.String DefinitionId {get;set;}
+  property System.String EndpointTag {get;set;}
+  property System.String EntityIdRouteParameterName {get;set;}
+
+static class StateForge.AspNetCore.Routing.StateMachineEndpointRouteBuilderExtensions
+  method Microsoft.AspNetCore.Routing.RouteGroupBuilder MapStateMachine<TState, TEvent, TEntityId>(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints, System.String routePrefix, StateMachineDefinition<TState, TEvent> definition, Func<TEntityId, System.Threading.CancellationToken, ValueTask<StateMachineHttpLoadResult<TState>>> loadSnapshotAsync, Func<TEntityId, StateMachineHttpSaveRequest<TState, TEvent>, System.Threading.CancellationToken, ValueTask<StateMachineHttpSaveResult<TState>>> saveSnapshotAsync, Action<StateMachineEndpointOptions<TState, TEvent, TEntityId>> configure)
+
+class StateForge.AspNetCore.StateForgeAspNetCoreOptions
+  ctor ()
+  property System.Boolean IncludeDiagnosticsInProblemDetails {get;set;}
+  property System.String DefaultEndpointTag {get;set;}
+
+static class StateForge.AspNetCore.StateForgeAspNetCorePublicApi

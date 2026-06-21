@@ -9,6 +9,6 @@ public sealed class CoreObservationSampleTests
     {
         Assert.Contains("Core observation sample completed",
             CommandRunner.Run("dotnet",
-                "run --project samples/Core.ObservationSample/Core.ObservationSample.csproj --configuration Release --no-build"));
+                "run --project samples/Core.ObservationSample/Core.ObservationSample.csproj --configuration Release --no-build"), StringComparison.Ordinal);
     }
 }

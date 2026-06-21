@@ -21,7 +21,7 @@ public sealed class EventHelperNameConflictTests
                      """;
 
         var result = GeneratorTestHost.Run(source);
-        Assert.DoesNotContain("runtime.ApplyAsync(E.Go", result.GeneratedSource);
-        Assert.Contains("reason=GeneratedNameConflict", result.GeneratedSource);
+        Assert.DoesNotContain("runtime.ApplyAsync(E.Go", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("reason=GeneratedNameConflict", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

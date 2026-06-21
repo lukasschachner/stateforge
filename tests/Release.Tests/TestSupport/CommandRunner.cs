@@ -15,8 +15,8 @@ internal static class CommandRunner
             UseShellExecute = false
         };
         process.Start();
-        var outputTask = process.StandardOutput.ReadToEndAsync();
-        var errorTask = process.StandardError.ReadToEndAsync();
+        var output = process.StandardOutput.ReadToEnd();
+        var error = process.StandardError.ReadToEnd();
         if (!process.WaitForExit(timeoutSeconds * 1000))
         {
             try
@@ -30,8 +30,8 @@ internal static class CommandRunner
             Assert.Fail($"Command timed out: {fileName} {arguments}");
         }
 
-        var output = outputTask.GetAwaiter().GetResult() + errorTask.GetAwaiter().GetResult();
-        Assert.True(process.ExitCode == 0, $"Command failed ({process.ExitCode}): {fileName} {arguments}\n{output}");
-        return output;
+        var combinedOutput = output + error;
+        Assert.True(process.ExitCode == 0, $"Command failed ({process.ExitCode}): {fileName} {arguments}\n{combinedOutput}");
+        return combinedOutput;
     }
 }

@@ -9,6 +9,6 @@ public sealed class CoreActionsSampleTests
     {
         Assert.Contains("Outcome: Success",
             CommandRunner.Run("dotnet",
-                "run --project samples/Core.ActionsSample/Core.ActionsSample.csproj --configuration Release"));
+                "run --project samples/Core.ActionsSample/Core.ActionsSample.csproj --configuration Release"), StringComparison.Ordinal);
     }
 }

@@ -112,3 +112,7 @@ Implementation remains C#/.NET only. No non-memory-safe language, native interop
 ## Feature 023 efcore persistence adapter
 
 Implementation remains entirely C#/.NET and EF Core. No non-memory-safe language, native interop, unsafe blocks, or manual memory management was introduced.
+
+## ASP.NET Core HTTP integration evidence (2026-05-17)
+
+The ASP.NET Core integration is implemented in managed C# targeting `net10.0`. No unsafe blocks, native interop, manual-memory components, or non-memory-safe implementation languages are introduced by this feature.

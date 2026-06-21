@@ -9,6 +9,6 @@ public sealed class CoreFluentSampleTests
     {
         Assert.Contains("Core sample completed",
             CommandRunner.Run("dotnet",
-                "run --project samples/Core.FluentSample/Core.FluentSample.csproj --configuration Release --no-build"));
+                "run --project samples/Core.FluentSample/Core.FluentSample.csproj --configuration Release --no-build"), StringComparison.Ordinal);
     }
 }

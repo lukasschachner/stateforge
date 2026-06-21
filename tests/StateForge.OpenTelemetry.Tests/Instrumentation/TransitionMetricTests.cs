@@ -14,11 +14,10 @@ public class TransitionMetricTests
         metrics.Dispose();
 
         Assert.Contains(metrics.Measurements,
-            m => m.InstrumentName == StateMachineTelemetryNames.TransitionAttemptsInstrumentName && m.Value == 1);
+            m => string.Equals(m.InstrumentName, StateMachineTelemetryNames.TransitionAttemptsInstrumentName, StringComparison.Ordinal) && m.Value == 1);
         Assert.Contains(metrics.Measurements,
-            m => m.InstrumentName == StateMachineTelemetryNames.TransitionDurationInstrumentName && m.Value >= 0);
-        var attempt = metrics.Measurements.First(m =>
-            m.InstrumentName == StateMachineTelemetryNames.TransitionAttemptsInstrumentName);
+            m => string.Equals(m.InstrumentName, StateMachineTelemetryNames.TransitionDurationInstrumentName, StringComparison.Ordinal) && m.Value >= 0);
+        var attempt = metrics.Measurements.First(m => string.Equals(m.InstrumentName, StateMachineTelemetryNames.TransitionAttemptsInstrumentName, StringComparison.Ordinal));
         Assert.Equal("Success", attempt.Tags[StateMachineTelemetryNames.OutcomeAttribute]);
     }
 }

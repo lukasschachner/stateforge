@@ -50,7 +50,7 @@ internal static class Program
             Console.WriteLine(
                 $"Parallel history definition: {history.CompositeState} mode={history.HistoryMode} fallbacks={history.RegionFallbacks.Count}");
         var parallelRuntime = parallelDefinition.CreateRuntime(ParallelOrderState.Operational);
-        await parallelRuntime.ApplyAsync(ParallelOrderEvent.Advance);
+        await parallelRuntime.ApplyAsync(ParallelOrderEvent.Advance).ConfigureAwait(false);
         Console.WriteLine("Active parallel shape: " + string.Join(", ",
             parallelRuntime.ActiveStateShape.ActiveRegions.Select(r => $"{r.RegionName}={r.ActiveLeafState}")));
         var activeSnapshot = parallelRuntime.CaptureActiveStateSnapshot();

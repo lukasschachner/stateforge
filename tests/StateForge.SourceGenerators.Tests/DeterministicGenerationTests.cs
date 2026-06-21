@@ -33,8 +33,8 @@ public sealed class DeterministicGenerationTests
         GeneratorTestHost.AssertCompiles(second);
         Assert.Equal(first.GeneratedSource, second.GeneratedSource);
         var expectedRegion = "machine.ParallelComposite(S.Operational).Region(\"One\", S.A, new global::S[] { S.B }, new global::S[] { S.B });";
-        Assert.Contains(expectedRegion, first.GeneratedSource);
-        Assert.Contains(expectedRegion, second.GeneratedSource);
+        Assert.Contains(expectedRegion, first.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(expectedRegion, second.GeneratedSource, StringComparison.Ordinal);
         Assert.True(first.GeneratedSource.IndexOf(expectedRegion, StringComparison.Ordinal) >= 0);
     }
 }

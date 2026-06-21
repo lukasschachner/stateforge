@@ -23,7 +23,7 @@ public sealed class GeneratedRuntimeEquivalenceTests
                      """;
         var result = GeneratorTestHost.Run(source);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains(".When(CanGo)", result.GeneratedSource);
-        Assert.Contains(".OnExit(Exit).Execute(Move).OnEntry(Enter).GoTo(S.B)", result.GeneratedSource);
+        Assert.Contains(".When(CanGo)", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".OnExit(Exit).Execute(Move).OnEntry(Enter).GoTo(S.B)", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

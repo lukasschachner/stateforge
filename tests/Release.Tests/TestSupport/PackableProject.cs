@@ -2,6 +2,7 @@ using StateForge.Core;
 using StateForge.DependencyInjection;
 using StateForge.Logging;
 using StateForge.OpenTelemetry;
+using StateForge.AspNetCore;
 using StateForge.Persistence;
 using StateForge.Persistence.EntityFrameworkCore;
 using StateForge.SourceGenerators;
@@ -82,6 +83,14 @@ public sealed record PackableProject(
             "net10.0",
             typeof(OpenTelemetryPublicApi),
             "optional OpenTelemetry-compatible activity and metric instrumentation built on Core"),
+        new PackableProject(
+            "AspNetCore",
+            "src/StateForge.AspNetCore/StateForge.AspNetCore.csproj",
+            "StateForge.AspNetCore",
+            "StateForge.AspNetCore",
+            "net10.0",
+            typeof(StateForgeAspNetCorePublicApi),
+            "optional ASP.NET Core minimal API endpoint integration built on Core"),
         new PackableProject(
             "Visualization.Mermaid",
             "src/StateForge.Visualization.Mermaid/StateForge.Visualization.Mermaid.csproj",

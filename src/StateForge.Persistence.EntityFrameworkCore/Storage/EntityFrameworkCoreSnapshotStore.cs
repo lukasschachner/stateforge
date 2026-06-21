@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using StateForge.Persistence.Diagnostics;
 using StateForge.Persistence.EntityFrameworkCore.Configuration;
@@ -82,8 +83,7 @@ public sealed class EntityFrameworkCoreSnapshotStore<TState> : IStateSnapshotSto
     public async ValueTask<SnapshotSaveResult<TState>> SaveAsync(PersistenceVersion expectedVersion,
         StateSnapshot<TState> proposedSnapshot, CancellationToken cancellationToken = default)
     {
-        if (proposedSnapshot is null)
-            throw new ArgumentNullException(nameof(proposedSnapshot));
+        ArgumentNullException.ThrowIfNull(proposedSnapshot);
 
         if (string.IsNullOrWhiteSpace(proposedSnapshot.InstanceId))
             return SnapshotSaveResult<TState>.InvalidSnapshot(
@@ -130,7 +130,7 @@ public sealed class EntityFrameworkCoreSnapshotStore<TState> : IStateSnapshotSto
                     newRecord.InstanceId,
                     newRecord.DefinitionId,
                     _options.StateValueConverter.ConvertFromStorage(newRecord.ActiveState),
-                    PersistenceVersion.From(newRecord.Version, newRecord.Version.ToString()),
+                    PersistenceVersion.From(newRecord.Version, newRecord.Version.ToString(CultureInfo.InvariantCulture)),
                     _options.SnapshotPayloadConverter.ConvertFromStorage(newRecord.Payload));
 
                 return SnapshotSaveResult<TState>.Saved(expectedVersion, proposedSnapshot, committed);
@@ -140,7 +140,7 @@ public sealed class EntityFrameworkCoreSnapshotStore<TState> : IStateSnapshotSto
                 return SnapshotSaveResult<TState>.ConcurrentStateChange(
                     expectedVersion,
                     proposedSnapshot,
-                    PersistenceVersion.From(existing.Version, existing.Version.ToString()),
+                    PersistenceVersion.From(existing.Version, existing.Version.ToString(CultureInfo.InvariantCulture)),
                     EntityFrameworkCorePersistenceDiagnostics.ConcurrentStateChange(existing.Version));
 
             if (!TryReadVersion(expectedVersion, out var expectedNumeric))
@@ -156,7 +156,7 @@ public sealed class EntityFrameworkCoreSnapshotStore<TState> : IStateSnapshotSto
                 return SnapshotSaveResult<TState>.ConcurrentStateChange(
                     expectedVersion,
                     proposedSnapshot,
-                    PersistenceVersion.From(existing.Version, existing.Version.ToString()),
+                    PersistenceVersion.From(existing.Version, existing.Version.ToString(CultureInfo.InvariantCulture)),
                     EntityFrameworkCorePersistenceDiagnostics.ConcurrentStateChange(existing.Version));
 
             EntityFrameworkCoreSnapshotMapper.ApplyToExistingRecord(
@@ -172,7 +172,7 @@ public sealed class EntityFrameworkCoreSnapshotStore<TState> : IStateSnapshotSto
                 existing.InstanceId,
                 existing.DefinitionId,
                 _options.StateValueConverter.ConvertFromStorage(existing.ActiveState),
-                PersistenceVersion.From(existing.Version, existing.Version.ToString()),
+                PersistenceVersion.From(existing.Version, existing.Version.ToString(CultureInfo.InvariantCulture)),
                 _options.SnapshotPayloadConverter.ConvertFromStorage(existing.Payload));
 
             return SnapshotSaveResult<TState>.Saved(expectedVersion, proposedSnapshot, committedSnapshot);
@@ -226,7 +226,7 @@ public sealed class EntityFrameworkCoreSnapshotStore<TState> : IStateSnapshotSto
             return true;
         }
 
-        if (expectedVersion.Value is string s && long.TryParse(s, out var parsed))
+        if (expectedVersion.Value is string s && long.TryParse(s, System.Globalization.CultureInfo.InvariantCulture, out var parsed))
         {
             value = parsed;
             return true;

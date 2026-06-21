@@ -15,7 +15,7 @@ internal static class OrderWorkflowEvents
                 new EventFieldResponse("customerId", "string", "e.g. ACME-42", true)
             ],
             new Dictionary<string, object?>
-            {
+(StringComparer.Ordinal) {
                 ["totalAmount"] = 1200.50m,
                 ["customerId"] = "ACME-42"
             }),
@@ -27,7 +27,7 @@ internal static class OrderWorkflowEvents
                 new EventFieldResponse("approvedBy", "string", "reviewer name", true)
             ],
             new Dictionary<string, object?>
-            {
+(StringComparer.Ordinal) {
                 ["riskScore"] = 67,
                 ["approvedBy"] = "casey"
             }),
@@ -35,27 +35,27 @@ internal static class OrderWorkflowEvents
             nameof(EscalateReview),
             "Escalate review for manual approval.",
             [new EventFieldResponse("reason", "string", "why escalation is needed", true)],
-            new Dictionary<string, object?> { ["reason"] = "high-value order" }),
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["reason"] = "high-value order" }),
         new(
             nameof(ApproveEscalation),
             "Approve an escalated review.",
             [new EventFieldResponse("approvedBy", "string", "manager name", true)],
-            new Dictionary<string, object?> { ["approvedBy"] = "morgan" }),
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["approvedBy"] = "morgan" }),
         new(
             nameof(StartPacking),
             "Advance fulfillment Picking -> Packed. Not permitted until payment capture is complete.",
             [new EventFieldResponse("worker", "string", "packer name", true)],
-            new Dictionary<string, object?> { ["worker"] = "packer-7" }),
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["worker"] = "packer-7" }),
         new(
             nameof(ShipOrder),
             "Advance fulfillment Packed -> Shipped. Not permitted until payment capture is complete.",
             [new EventFieldResponse("trackingNumber", "string", "shipment tracking id", true)],
-            new Dictionary<string, object?> { ["trackingNumber"] = "TRK-1001" }),
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["trackingNumber"] = "TRK-1001" }),
         new(
             nameof(AuthorizePayment),
             "Advance billing PaymentPending -> PaymentAuthorized.",
             [new EventFieldResponse("authorizationCode", "string", "payment gateway auth id", true)],
-            new Dictionary<string, object?> { ["authorizationCode"] = "AUTH-1001" }),
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["authorizationCode"] = "AUTH-1001" }),
         new(
             nameof(CapturePayment),
             "Advance billing payment progress. Packing and shipping stay blocked until capturedTotal >= requiredAmount.",
@@ -65,7 +65,7 @@ internal static class OrderWorkflowEvents
                 new EventFieldResponse("requiredAmount", "decimal", "required order total", true)
             ],
             new Dictionary<string, object?>
-            {
+(StringComparer.Ordinal) {
                 ["amount"] = 650m,
                 ["capturedTotal"] = 650m,
                 ["requiredAmount"] = 1200.50m
@@ -74,22 +74,22 @@ internal static class OrderWorkflowEvents
             nameof(ClearFraudCheck),
             "Advance compliance FraudCheckPending -> FraudCheckCleared.",
             [new EventFieldResponse("analyst", "string", "compliance analyst", true)],
-            new Dictionary<string, object?> { ["analyst"] = "finley" }),
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["analyst"] = "finley" }),
         new(
             nameof(PlaceOnHold),
             "Pause Reviewing or Processing and move to OnHold.",
             [new EventFieldResponse("reason", "string", "hold reason", true)],
-            new Dictionary<string, object?> { ["reason"] = "awaiting customer response" }),
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["reason"] = "awaiting customer response" }),
         new(
             nameof(ResumeProcessing),
             "Resume from OnHold back into Processing (history restore).",
             [new EventFieldResponse("note", "string", "resume note", true)],
-            new Dictionary<string, object?> { ["note"] = "customer confirmed details" }),
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["note"] = "customer confirmed details" }),
         new(
             nameof(CancelOrder),
             "Cancel the order from a non-terminal state.",
             [new EventFieldResponse("reason", "string", "cancellation reason", true)],
-            new Dictionary<string, object?> { ["reason"] = "customer requested cancellation" })
+            new Dictionary<string, object?>(StringComparer.Ordinal) { ["reason"] = "customer requested cancellation" })
     ];
 
     public static bool TryCreate(DemoEventRequest request, out OrderDemoEvent? @event, out string? error)

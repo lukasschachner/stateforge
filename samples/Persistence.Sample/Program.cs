@@ -25,11 +25,11 @@ internal static class Program
         store.Seed(new StateSnapshot<OrderState>("order-1", DefinitionId, OrderState.Draft,
             PersistenceVersion.From("v1")));
 
-        var load = await PersistentStateLoader.ReloadAsync(definition, "order-1", store);
+        var load = await PersistentStateLoader.ReloadAsync(definition, "order-1", store).ConfigureAwait(false);
         if (load.Category != SnapshotLoadCategory.Loaded) throw new InvalidOperationException(load.Diagnostics.Summary);
 
         var runtime = PersistentStateMachineRuntime<OrderState, OrderEvent>.Create(definition, "order-1", store);
-        var result = await runtime.ApplyAndPersistAsync(new Submit());
+        var result = await runtime.ApplyAndPersistAsync(new Submit()).ConfigureAwait(false);
         if (result.PersistenceCategory != TransitionPersistenceCategory.Persisted)
             throw new InvalidOperationException(result.Diagnostics.Summary);
 

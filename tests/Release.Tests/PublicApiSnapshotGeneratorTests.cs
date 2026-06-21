@@ -7,7 +7,7 @@ public sealed class PublicApiSnapshotGeneratorTests
     [Fact]
     public void SnapshotGenerationIsDeterministic()
     {
-        var assembly = PackableProject.All.Single(p => p.Name == "Core").MarkerType.Assembly;
+        var assembly = PackableProject.All.Single(p => string.Equals(p.Name, "Core", StringComparison.Ordinal)).MarkerType.Assembly;
         Assert.Equal(PublicApiSnapshotGenerator.Generate(assembly), PublicApiSnapshotGenerator.Generate(assembly));
     }
 
@@ -15,7 +15,7 @@ public sealed class PublicApiSnapshotGeneratorTests
     public void SnapshotExcludesInternalImplementationDetails()
     {
         var snapshot =
-            PublicApiSnapshotGenerator.Generate(PackableProject.All.Single(p => p.Name == "Core").MarkerType.Assembly);
+            PublicApiSnapshotGenerator.Generate(PackableProject.All.Single(p => string.Equals(p.Name, "Core", StringComparison.Ordinal)).MarkerType.Assembly);
         Assert.DoesNotContain("private", snapshot, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("StateForge.Core.Execution.TransitionExecutor", snapshot,
             StringComparison.Ordinal);

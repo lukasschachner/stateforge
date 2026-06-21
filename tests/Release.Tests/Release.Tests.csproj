@@ -13,6 +13,7 @@
         <ProjectReference Include="..\..\src\StateForge.DependencyInjection\StateForge.DependencyInjection.csproj"/>
         <ProjectReference Include="..\..\src\StateForge.Logging\StateForge.Logging.csproj"/>
         <ProjectReference Include="..\..\src\StateForge.OpenTelemetry\StateForge.OpenTelemetry.csproj"/>
+        <ProjectReference Include="..\..\src\StateForge.AspNetCore\StateForge.AspNetCore.csproj"/>
         <ProjectReference Include="..\..\src\StateForge.Persistence\StateForge.Persistence.csproj"/>
         <ProjectReference Include="..\..\src\StateForge.Persistence.EntityFrameworkCore\StateForge.Persistence.EntityFrameworkCore.csproj"/>
         <ProjectReference Include="..\..\src\StateForge.SourceGenerators\StateForge.SourceGenerators.csproj"/>

@@ -13,7 +13,7 @@ var definition = StateMachineDefinition<OrderState, OrderEvent>.Create(builder =
 
 foreach (var @event in new OrderEvent[] { new Submit(), new Reject(), new Fail(), new Unknown() })
 {
-    var outcome = await definition.ApplyAsync(OrderState.Draft, @event, observer: observer);
+    var outcome = await definition.ApplyAsync(OrderState.Draft, @event, observer: observer).ConfigureAwait(false);
     Console.WriteLine($"Outcome: {outcome.Category} committed={outcome.Committed} resulting={outcome.ResultingState}");
 }
 

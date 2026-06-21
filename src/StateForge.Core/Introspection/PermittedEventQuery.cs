@@ -44,7 +44,7 @@ internal static class PermittedEventQuery
         return definition.Transitions
             .Where(t => sourceStateSet.Contains(t.SourceState))
             .Select(t => t.Event)
-            .GroupBy(e => e.Identity)
+            .GroupBy(e => e.Identity, StringComparer.Ordinal)
             .Select(g => g.First())
             .ToArray();
     }

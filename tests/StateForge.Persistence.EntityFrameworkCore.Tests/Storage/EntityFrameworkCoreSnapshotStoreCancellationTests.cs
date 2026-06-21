@@ -20,7 +20,7 @@ public sealed class EntityFrameworkCoreSnapshotStoreCancellationTests
             });
 
         using var cts = new CancellationTokenSource();
-        cts.Cancel();
+        await cts.CancelAsync();
 
         var result = await sut.LoadAsync("order-1", EntityFrameworkCorePersistenceTestDomain.DefinitionId, cts.Token);
 
@@ -38,7 +38,7 @@ public sealed class EntityFrameworkCoreSnapshotStoreCancellationTests
             });
 
         using var cts = new CancellationTokenSource();
-        cts.Cancel();
+        await cts.CancelAsync();
 
         var result = await sut.SaveAsync(
             PersistenceVersion.From(0L),

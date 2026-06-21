@@ -15,8 +15,8 @@ public sealed class DeclarationStyleEquivalenceTests
                      ".On(OrderEvent.Ship).GoTo(OrderState.Shipped)"
                  })
         {
-            Assert.Contains(call, attribute.GeneratedSource);
-            Assert.Contains(call, dsl.GeneratedSource);
+            Assert.Contains(call, attribute.GeneratedSource, StringComparison.Ordinal);
+            Assert.Contains(call, dsl.GeneratedSource, StringComparison.Ordinal);
         }
     }
 }

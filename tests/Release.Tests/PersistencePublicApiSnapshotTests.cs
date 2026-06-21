@@ -7,6 +7,6 @@ public sealed class PersistencePublicApiSnapshotTests
     [Fact]
     public void PersistencePublicApiMatchesApprovedSnapshot()
     {
-        PublicApiSnapshotAssert.MatchesApproved(PackableProject.All.Single(p => p.Name == "Persistence"));
+        PublicApiSnapshotAssert.MatchesApproved(PackableProject.All.Single(p => string.Equals(p.Name, "Persistence", StringComparison.Ordinal)));
     }
 }

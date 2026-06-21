@@ -32,7 +32,7 @@ public static class AdvancedDeclarationValidator
                     reporter.Missing("state", state.InitialChildExpression ?? state.InitialChildStateKey,
                         state.InitialChildLocation ?? state.SourceLocation);
                 }
-                else if (child.ParentStateKey is not null && child.ParentStateKey != state.IdentityKey)
+                else if (child.ParentStateKey is not null && !string.Equals(child.ParentStateKey, state.IdentityKey, StringComparison.Ordinal))
                 {
                     reporter.InvalidRoleCombination(state.Name,
                         "initial child must declare this state as its parent",
@@ -47,7 +47,7 @@ public static class AdvancedDeclarationValidator
                     reporter.Missing("state", state.HistoryFallbackExpression ?? state.HistoryFallbackStateKey,
                         state.HistoryLocation ?? state.SourceLocation);
                 }
-                else if (fallback.ParentStateKey is not null && fallback.ParentStateKey != state.IdentityKey)
+                else if (fallback.ParentStateKey is not null && !string.Equals(fallback.ParentStateKey, state.IdentityKey, StringComparison.Ordinal))
                 {
                     reporter.InvalidRoleCombination(state.Name,
                         "history fallback must be a child of the state declaring history",
@@ -62,7 +62,7 @@ public static class AdvancedDeclarationValidator
             var current = state;
             while (current.ParentStateKey is not null && states.TryGetValue(current.ParentStateKey, out var parent))
             {
-                if (!seen.Add(current.IdentityKey) || parent.IdentityKey == state.IdentityKey)
+                if (!seen.Add(current.IdentityKey) || string.Equals(parent.IdentityKey, state.IdentityKey, StringComparison.Ordinal))
                 {
                     reporter.InvalidRoleCombination(state.Name, "hierarchy parent cycle detected",
                         state.ParentLocation ?? state.SourceLocation);
@@ -106,7 +106,7 @@ public static class AdvancedDeclarationValidator
                 reporter.InvalidRegion(region.OwnerCompositeExpression, region.RegionName, "region name must be non-empty",
                     region.SourceLocation);
 
-            if (!declaration.ParallelComposites.Any(p => p.CompositeStateKey == region.OwnerCompositeStateKey))
+            if (!declaration.ParallelComposites.Any(p => string.Equals(p.CompositeStateKey, region.OwnerCompositeStateKey, StringComparison.Ordinal)))
                 reporter.UnknownRegionOwner(region.OwnerCompositeExpression, region.SourceLocation);
 
             if (region.InitialStateKey is null)
@@ -151,13 +151,13 @@ public static class AdvancedDeclarationValidator
         foreach (var membership in memberships.Where(m => m.IsTerminal))
         {
             var matchingMember = memberships.Any(m => !m.IsTerminal &&
-                m.OwnerCompositeStateKey == membership.OwnerCompositeStateKey &&
-                m.RegionName == membership.RegionName &&
-                m.StateKey == membership.StateKey);
+string.Equals(m.OwnerCompositeStateKey, membership.OwnerCompositeStateKey, StringComparison.Ordinal) &&
+string.Equals(m.RegionName, membership.RegionName, StringComparison.Ordinal) &&
+string.Equals(m.StateKey, membership.StateKey, StringComparison.Ordinal));
             var matchingInitial = memberships.Any(m => m.IsInitial &&
-                m.OwnerCompositeStateKey == membership.OwnerCompositeStateKey &&
-                m.RegionName == membership.RegionName &&
-                m.StateKey == membership.StateKey);
+string.Equals(m.OwnerCompositeStateKey, membership.OwnerCompositeStateKey, StringComparison.Ordinal) &&
+string.Equals(m.RegionName, membership.RegionName, StringComparison.Ordinal) &&
+string.Equals(m.StateKey, membership.StateKey, StringComparison.Ordinal));
             if (!matchingMember && !matchingInitial)
             {
                 // A terminal-only membership is accepted as shorthand and normalized into the region.

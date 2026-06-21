@@ -28,11 +28,11 @@ public sealed class AttributeParallelRegionGenerationTests
         var result = GeneratorTestHost.Run(source);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("machine.State(S.Operational).ParallelComposite();", result.GeneratedSource);
+        Assert.Contains("machine.State(S.Operational).ParallelComposite();", result.GeneratedSource, StringComparison.Ordinal);
         var fulfillment = "machine.ParallelComposite(S.Operational).Region(\"Fulfillment\", S.Pick, new global::S[] { S.PickDone }, new global::S[] { S.PickDone });";
         var billing = "machine.ParallelComposite(S.Operational).Region(\"Billing\", S.Pay, new global::S[] { S.PayDone }, new global::S[] { S.PayDone });";
-        Assert.Contains(fulfillment, result.GeneratedSource);
-        Assert.Contains(billing, result.GeneratedSource);
+        Assert.Contains(fulfillment, result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(billing, result.GeneratedSource, StringComparison.Ordinal);
         Assert.True(result.GeneratedSource.IndexOf(fulfillment, System.StringComparison.Ordinal) <
                     result.GeneratedSource.IndexOf(billing, System.StringComparison.Ordinal));
     }

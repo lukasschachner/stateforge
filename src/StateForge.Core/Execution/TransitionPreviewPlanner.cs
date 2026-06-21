@@ -239,7 +239,7 @@ internal sealed class TransitionPreviewPlanner<TState, TEvent>
             var target = transition.Kind == TransitionKind.Internal
                 ? region.ActiveLeafState
                 : InitialChildResolver.ResolveTargetLeaf(_definition, transition.TargetState);
-            var regionDefinition = _definition.GetParallelRegions(owner).First(r => r.RegionId == region.RegionId);
+            var regionDefinition = _definition.GetParallelRegions(owner).First(r => string.Equals(r.RegionId, region.RegionId, StringComparison.Ordinal));
             entries[region.RegionId] = new ActiveRegionEntry<TState>(region.RegionId, region.RegionName, target,
                 _definition.GetActiveStatePath(target),
                 regionDefinition.TerminalStates.Contains(target, EqualityComparer<TState>.Default));

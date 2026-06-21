@@ -95,6 +95,35 @@
       "analyzerAssetsRequired": false
     },
     {
+      "packageId": "StateForge.AspNetCore",
+      "allowedDependencies": [
+        "StateForge.Core",
+        "Microsoft.AspNetCore.App shared framework"
+      ],
+      "forbiddenDependencyPatterns": [
+        "EntityFramework",
+        "Sql",
+        "Npgsql",
+        "Mongo",
+        "OpenTelemetry.Exporter",
+        "Visualization",
+        "Graphviz",
+        "PlantUML",
+        "SourceGenerators"
+      ],
+      "forbiddenFilePatterns": [
+        ".git/",
+        ".github/",
+        ".idea/",
+        "obj/",
+        "tests/",
+        "samples/",
+        "specs/",
+        "StateForge.sln"
+      ],
+      "analyzerAssetsRequired": false
+    },
+    {
       "packageId": "StateForge.SourceGenerators",
       "allowedDependencies": [
         "Microsoft.CodeAnalysis.CSharp private build-time asset"

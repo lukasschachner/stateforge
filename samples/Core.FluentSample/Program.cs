@@ -57,7 +57,7 @@ internal static class Program
         if (parallelDefinition.Validate().Errors.Count > 0)
             throw new InvalidOperationException("Parallel fulfillment sample definition is invalid.");
 
-        var paymentScenario = await RunScenario(
+        var paymentScenario = await RunScenarioAsync(
             definition,
             "payment-after-cancellation-review",
             new CommercialEvent[]
@@ -70,9 +70,9 @@ internal static class Program
                 new RequestInvoiceCancellation("customer asked for correction"),
                 new RejectInvoiceCancellation("invoice data is correct"),
                 new RegisterPayment("PAY-1001", 1250m)
-            });
+            }).ConfigureAwait(false);
 
-        var cancellationScenario = await RunScenario(
+        var cancellationScenario = await RunScenarioAsync(
             definition,
             "approved-invoice-cancellation",
             new CommercialEvent[]
@@ -84,7 +84,7 @@ internal static class Program
                 new IssueInvoice("INV-2001"),
                 new RequestInvoiceCancellation("order withdrawn"),
                 new ApproveInvoiceCancellation("finance-team")
-            });
+            }).ConfigureAwait(false);
 
         Console.WriteLine($"Core sample completed: payment={paymentScenario}, cancellation={cancellationScenario}");
     }
@@ -114,7 +114,7 @@ internal static class Program
         });
     }
 
-    private static async Task<CommercialState> RunScenario(
+    private static async Task<CommercialState> RunScenarioAsync(
         StateMachineDefinition<CommercialState, CommercialEvent> definition,
         string scenarioName,
         IReadOnlyList<CommercialEvent> events)
@@ -123,7 +123,7 @@ internal static class Program
 
         foreach (var @event in events)
         {
-            var outcome = await definition.ApplyAsync(current, @event);
+            var outcome = await definition.ApplyAsync(current, @event).ConfigureAwait(false);
             if (outcome.Category != TransitionOutcomeCategory.Success)
                 throw new InvalidOperationException(
                     $"Scenario '{scenarioName}' failed on '{@event.GetType().Name}': {outcome.Diagnostics.Summary}");

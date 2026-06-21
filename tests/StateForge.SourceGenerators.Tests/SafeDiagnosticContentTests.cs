@@ -16,7 +16,7 @@ public sealed class SafeDiagnosticContentTests
 
         var diagnostics = GeneratorTestHost.Run(source).GeneratorDiagnostics("SMG002").ToArray();
         Assert.NotEmpty(diagnostics);
-        Assert.Contains(diagnostics, diagnostic => diagnostic.Id == "SMG002");
+        Assert.Contains(diagnostics, diagnostic => string.Equals(diagnostic.Id, "SMG002", StringComparison.Ordinal));
         foreach (var diagnostic in diagnostics)
         {
             var message = diagnostic.GetMessage();

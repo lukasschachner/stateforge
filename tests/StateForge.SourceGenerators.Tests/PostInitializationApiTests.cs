@@ -36,8 +36,8 @@ public sealed class PostInitializationApiTests
         var result = GeneratorTestHost.Run(source);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("internal enum HistoryMode", result.GeneratedSource);
-        Assert.Contains("internal sealed class RegionAttribute", result.GeneratedSource);
+        Assert.Contains("internal enum HistoryMode", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("internal sealed class RegionAttribute", result.GeneratedSource, StringComparison.Ordinal);
     }
 
 }

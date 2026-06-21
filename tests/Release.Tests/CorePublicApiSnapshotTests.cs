@@ -8,7 +8,7 @@ public sealed class CorePublicApiSnapshotTests
     [Fact]
     public void CorePublicApiMatchesApprovedSnapshot()
     {
-        PublicApiSnapshotAssert.MatchesApproved(PackableProject.All.Single(p => p.Name == "Core"));
+        PublicApiSnapshotAssert.MatchesApproved(PackableProject.All.Single(p => string.Equals(p.Name, "Core", StringComparison.Ordinal)));
     }
 
     [Fact]

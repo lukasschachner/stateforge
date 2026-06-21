@@ -68,19 +68,17 @@ public static class MemberReferenceResolver
     {
         if (method.Parameters.Length != 2 ||
             !IsContext(method.Parameters[0].Type, declaration) ||
-            method.Parameters[1].Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) !=
-            CancellationTokenTypeName)
+!string.Equals(method.Parameters[1].Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), CancellationTokenTypeName, StringComparison.Ordinal))
             return false;
 
         var returnType = method.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-        return expectsCondition ? returnType == BooleanValueTaskTypeName : returnType == ValueTaskTypeName;
+        return expectsCondition ? string.Equals(returnType, BooleanValueTaskTypeName, StringComparison.Ordinal) : string.Equals(returnType, ValueTaskTypeName, StringComparison.Ordinal);
     }
 
     private static bool IsContext(ITypeSymbol type, MachineDeclaration declaration)
     {
-        return type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) ==
-               "global::StateForge.Core.Execution.TransitionContext<" + declaration.StateTypeName + ", " +
-               declaration.EventTypeName + ">";
+        return string.Equals(type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), "global::StateForge.Core.Execution.TransitionContext<" + declaration.StateTypeName + ", " +
+               declaration.EventTypeName + ">", StringComparison.Ordinal);
     }
 
     private readonly struct SignatureResolution

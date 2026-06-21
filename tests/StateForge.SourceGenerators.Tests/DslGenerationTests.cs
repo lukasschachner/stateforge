@@ -7,8 +7,8 @@ public sealed class DslGenerationTests
     {
         var result = GeneratorTestHost.Run(TestSources.DslLifecycle);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("DeclarationStyle\", \"CompactDsl", result.GeneratedSource);
-        Assert.Contains(".On(OrderEvent.Pay).GoTo(OrderState.Paid)", result.GeneratedSource);
+        Assert.Contains("DeclarationStyle\", \"CompactDsl", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(".On(OrderEvent.Pay).GoTo(OrderState.Paid)", result.GeneratedSource, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -17,9 +17,9 @@ public sealed class DslGenerationTests
         var result = GeneratorTestHost.Run(TestSources.DslLifecycle);
 
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("public static global::StateForge.Core.Definitions.StateMachineDefinition<global::OrderState, global::OrderEvent> Definition", result.GeneratedSource);
-        Assert.Contains("public static global::StateForge.Core.Definitions.StateMachineDefinition<global::OrderState, global::OrderEvent> CreateDefinition()", result.GeneratedSource);
-        Assert.DoesNotContain("machine.ParallelComposite(", result.GeneratedSource);
+        Assert.Contains("public static global::StateForge.Core.Definitions.StateMachineDefinition<global::OrderState, global::OrderEvent> Definition", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("public static global::StateForge.Core.Definitions.StateMachineDefinition<global::OrderState, global::OrderEvent> CreateDefinition()", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("machine.ParallelComposite(", result.GeneratedSource, StringComparison.Ordinal);
     }
 
 }

@@ -7,14 +7,14 @@ internal static class DiagramSnapshotAssert
         var approvedPath = SnapshotPath(approvedFileName);
         var normalized = TextNormalization.NormalizeForSnapshot(actual);
 
-        if (Environment.GetEnvironmentVariable("UPDATE_VISUALIZATION_SNAPSHOTS") == "1" || !File.Exists(approvedPath))
+        if (string.Equals(Environment.GetEnvironmentVariable("UPDATE_VISUALIZATION_SNAPSHOTS"), "1", StringComparison.Ordinal) || !File.Exists(approvedPath))
         {
             Directory.CreateDirectory(Path.GetDirectoryName(approvedPath)!);
             File.WriteAllText(approvedPath, normalized);
         }
 
         var expected = TextNormalization.NormalizeForSnapshot(File.ReadAllText(approvedPath));
-        Assert.True(expected == normalized,
+        Assert.True(string.Equals(expected, normalized, StringComparison.Ordinal),
             $"Snapshot mismatch for {approvedFileName}. Update only after reviewing deterministic output changes.\n--- approved\n{expected}\n--- actual\n{normalized}");
     }
 

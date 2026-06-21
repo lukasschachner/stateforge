@@ -7,12 +7,12 @@ public sealed class GeneratedGraphMetadataTests
     {
         var result = GeneratorTestHost.Run(GeneratedErgonomicsTestSources.SimpleMachine);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("GeneratedGraph", result.GeneratedSource);
-        Assert.Contains("node:S.A:terminal=false", result.GeneratedSource);
-        Assert.Contains("node:S.B:terminal=true", result.GeneratedSource);
-        Assert.Contains("edge:S.A:Transition:S.B", result.GeneratedSource);
-        Assert.DoesNotContain("Mermaid", result.GeneratedSource);
-        Assert.DoesNotContain("Graphviz", result.GeneratedSource);
-        Assert.DoesNotContain("PlantUML", result.GeneratedSource);
+        Assert.Contains("GeneratedGraph", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("node:S.A:terminal=false", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("node:S.B:terminal=true", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("edge:S.A:Transition:S.B", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("Mermaid", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("Graphviz", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("PlantUML", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

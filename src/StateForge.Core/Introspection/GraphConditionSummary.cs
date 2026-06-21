@@ -52,7 +52,7 @@ public sealed class GraphConditionDescriptor
     /// <summary>Initializes a new condition descriptor.</summary>
     public GraphConditionDescriptor(int position, string displayName, MetadataCollection? metadata)
     {
-        if (position < 0) throw new ArgumentOutOfRangeException(nameof(position));
+        ArgumentOutOfRangeException.ThrowIfNegative(position);
 
         Position = position;
         DisplayName = string.IsNullOrWhiteSpace(displayName) ? $"Condition {position + 1}" : displayName;

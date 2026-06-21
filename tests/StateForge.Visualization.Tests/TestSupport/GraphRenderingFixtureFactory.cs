@@ -12,13 +12,13 @@ internal static class GraphRenderingFixtureFactory
         {
             new GraphNode<string>("state-created", "Created", "Created", false,
                 new MetadataCollection(new Dictionary<string, object?>
-                    { ["beta"] = 2, ["alpha"] = 1, ["zeta"] = "last" })),
+(StringComparer.Ordinal) { ["beta"] = 2, ["alpha"] = 1, ["zeta"] = "last" })),
             new GraphNode<string>("state-paid", "Paid", "Paid", false,
-                new MetadataCollection(new Dictionary<string, object?> { ["note"] = "captured" })),
+                new MetadataCollection(new Dictionary<string, object?>(StringComparer.Ordinal) { ["note"] = "captured" })),
             new GraphNode<string>("state-shipped", "Shipped", "Shipped", true,
-                new MetadataCollection(new Dictionary<string, object?> { ["terminal"] = true })),
+                new MetadataCollection(new Dictionary<string, object?>(StringComparer.Ordinal) { ["terminal"] = true })),
             new GraphNode<string>("state-cancelled", "Cancelled", "Cancelled", true,
-                new MetadataCollection(new Dictionary<string, object?> { ["terminal"] = true }))
+                new MetadataCollection(new Dictionary<string, object?>(StringComparer.Ordinal) { ["terminal"] = true }))
         };
 
         var edges = new[]
@@ -35,11 +35,13 @@ internal static class GraphRenderingFixtureFactory
             nodes,
             edges,
             new MetadataCollection(new Dictionary<string, object?>
+(StringComparer.Ordinal)
             {
                 ["owner"] = "docs",
                 ["tags"] = new[] { "examples", "graph-rendering" },
                 ["threshold"] = 1.5m,
                 ["flags"] = new Dictionary<string, object?>
+(StringComparer.Ordinal)
                 {
                     ["beta"] = true,
                     ["alpha"] = false
@@ -109,21 +111,21 @@ internal static class GraphRenderingFixtureFactory
             nodes[1].State,
             "go -> next\nline [x]",
             new GraphEventDescriptor<string>("event:\"go\"", "Go [Action]",
-                new MetadataCollection(new Dictionary<string, object?> { ["quote"] = "A\"B" }), "Value"),
+                new MetadataCollection(new Dictionary<string, object?>(StringComparer.Ordinal) { ["quote"] = "A\"B" }), "Value"),
             TransitionKind.External,
             new GraphConditionSummary<string, string>(
                 GraphConditionSummaryKind.All,
                 "if value has [brackets]",
                 [new GraphConditionDescriptor(0, "condition[0]", MetadataCollection.Empty)],
-                new MetadataCollection(new Dictionary<string, object?> { ["kind"] = "all" })),
-            new MetadataCollection(new Dictionary<string, object?> { ["newline"] = "line1\nline2" }));
+                new MetadataCollection(new Dictionary<string, object?>(StringComparer.Ordinal) { ["kind"] = "all" })),
+            new MetadataCollection(new Dictionary<string, object?>(StringComparer.Ordinal) { ["newline"] = "line1\nline2" }));
 
         return new DefinitionGraph<string, string>(
             "reserved/chars",
             "Reserved \"chars\"",
             nodes,
             [edge],
-            new MetadataCollection(new Dictionary<string, object?> { ["kind"] = "reserved", ["weight"] = 7 }),
+            new MetadataCollection(new Dictionary<string, object?>(StringComparer.Ordinal) { ["kind"] = "reserved", ["weight"] = 7 }),
             ValidationResult.Valid);
     }
 
@@ -177,6 +179,6 @@ internal static class GraphRenderingFixtureFactory
             TransitionKind.External,
             new GraphConditionSummary<string, string>(GraphConditionSummaryKind.None, "No conditions", [],
                 MetadataCollection.Empty),
-            new MetadataCollection(new Dictionary<string, object?> { ["edge"] = id }));
+            new MetadataCollection(new Dictionary<string, object?>(StringComparer.Ordinal) { ["edge"] = id }));
     }
 }

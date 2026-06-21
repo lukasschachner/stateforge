@@ -52,7 +52,7 @@ public class TransitionPersistenceObserverFailureTests
     private sealed class ThrowingObserver : ITransitionPersistenceObserver<OrderState, OrderEvent>
     {
         public ValueTask<ObservationResult> ObserveAsync(TransitionPersistenceContext<OrderState, OrderEvent> context,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken = default)
         {
             throw new InvalidOperationException("observer failed");
         }
@@ -61,7 +61,7 @@ public class TransitionPersistenceObserverFailureTests
     private sealed class CancellingObserver : ITransitionPersistenceObserver<OrderState, OrderEvent>
     {
         public ValueTask<ObservationResult> ObserveAsync(TransitionPersistenceContext<OrderState, OrderEvent> context,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken = default)
         {
             throw new OperationCanceledException(cancellationToken);
         }

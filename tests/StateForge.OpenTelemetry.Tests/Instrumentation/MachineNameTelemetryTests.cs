@@ -23,8 +23,7 @@ public class MachineNameTelemetryTests
 
         Assert.Equal("orders",
             Assert.Single(activities.Activities).GetTagItem(StateMachineTelemetryNames.MachineNameAttribute));
-        Assert.Contains(metrics.Measurements, measurement =>
-            measurement.InstrumentName == StateMachineTelemetryNames.TransitionAttemptsInstrumentName &&
+        Assert.Contains(metrics.Measurements, measurement => string.Equals(measurement.InstrumentName, StateMachineTelemetryNames.TransitionAttemptsInstrumentName, StringComparison.Ordinal) &&
             measurement.Tags.TryGetValue(StateMachineTelemetryNames.MachineNameAttribute, out var value) &&
             Equals("orders", value));
     }

@@ -19,6 +19,6 @@ public sealed class PayloadEventGenerationTests
                      """;
         var result = GeneratorTestHost.Run(source);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains(".On<global::Pay>().GoTo(S.Paid)", result.GeneratedSource);
+        Assert.Contains(".On<global::Pay>().GoTo(S.Paid)", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

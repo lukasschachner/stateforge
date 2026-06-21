@@ -7,7 +7,7 @@ public sealed class GeneratedMemberContractTests
     {
         var result = GeneratorTestHost.Run(TestSources.AttributeLifecycle);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains(" Definition => __generatedDefinition.Value", result.GeneratedSource);
-        Assert.Contains(" CreateDefinition()", result.GeneratedSource);
+        Assert.Contains(" Definition => __generatedDefinition.Value", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains(" CreateDefinition()", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

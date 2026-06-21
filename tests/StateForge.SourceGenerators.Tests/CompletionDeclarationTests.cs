@@ -19,7 +19,7 @@ public sealed class CompletionDeclarationTests
 
         var result = GeneratorTestHost.Run(source);
         GeneratorTestHost.AssertCompiles(result);
-        Assert.Contains("machine.State(S.Root).OnCompletion().GoTo(S.Done);", result.GeneratedSource);
-        Assert.Contains("edge:S.Root:Completion:S.Done", result.GeneratedSource);
+        Assert.Contains("machine.State(S.Root).OnCompletion().GoTo(S.Done);", result.GeneratedSource, StringComparison.Ordinal);
+        Assert.Contains("edge:S.Root:Completion:S.Done", result.GeneratedSource, StringComparison.Ordinal);
     }
 }

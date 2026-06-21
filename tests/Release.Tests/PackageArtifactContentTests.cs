@@ -11,7 +11,7 @@ public sealed class PackageArtifactContentTests
         if (packages.Count == 0) return;
 
         var ids = packages.Select(PackageArchiveInspector.Inspect).Select(i => i.PackageId)
-            .OrderBy(i => i, StringComparer.Ordinal).Distinct().ToArray();
+            .OrderBy(i => i, StringComparer.Ordinal).Distinct(StringComparer.Ordinal).ToArray();
         var expected = PackableProject.All.Select(p => p.PackageId).OrderBy(i => i, StringComparer.Ordinal).ToArray();
 
         foreach (var id in ids) Assert.Contains(id, expected);

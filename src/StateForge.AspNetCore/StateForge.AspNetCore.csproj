@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PackageId>StateForge.AspNetCore</PackageId>
+    <Title>StateForge ASP.NET Core Integration</Title>
+    <Description>Optional ASP.NET Core minimal API endpoint integration for exposing StateForge state machine definitions over HTTP with provider-neutral load and save callbacks.</Description>
+    <PackageTags>state-machine;fsm;aspnetcore;minimal-api;http</PackageTags>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReleaseNotes>Adds optional HTTP endpoint mapping without changing Core runtime semantics.</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    <ProjectReference Include="..\StateForge.Core\StateForge.Core.csproj"/>
+  </ItemGroup>
+</Project>

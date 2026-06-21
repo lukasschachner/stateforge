@@ -6,6 +6,7 @@
   </Configurations>
   <Folder Name="/samples/">
     <Project Path="samples/ApplicationIntegration.Sample/ApplicationIntegration.Sample.csproj" />
+    <Project Path="samples/AspNetCore.HttpStateMachineSample/AspNetCore.HttpStateMachineSample.csproj" />
     <Project Path="samples/Core.ActionsSample/Core.ActionsSample.csproj" />
     <Project Path="samples/Core.FluentSample/Core.FluentSample.csproj" />
     <Project Path="samples/Core.HierarchySample/Core.HierarchySample.csproj" />
@@ -24,6 +25,7 @@
     <Project Path="src/StateForge.DependencyInjection/StateForge.DependencyInjection.csproj" />
     <Project Path="src/StateForge.Logging/StateForge.Logging.csproj" />
     <Project Path="src/StateForge.OpenTelemetry/StateForge.OpenTelemetry.csproj" />
+    <Project Path="src/StateForge.AspNetCore/StateForge.AspNetCore.csproj" />
     <Project Path="src/StateForge.Persistence.EntityFrameworkCore/StateForge.Persistence.EntityFrameworkCore.csproj" />
     <Project Path="src/StateForge.Persistence/StateForge.Persistence.csproj" />
     <Project Path="src/StateForge.SourceGenerators/StateForge.SourceGenerators.csproj" />
@@ -37,6 +39,7 @@
     <Project Path="tests/StateForge.DependencyInjection.Tests/StateForge.DependencyInjection.Tests.csproj" />
     <Project Path="tests/StateForge.Logging.Tests/StateForge.Logging.Tests.csproj" />
     <Project Path="tests/StateForge.OpenTelemetry.Tests/StateForge.OpenTelemetry.Tests.csproj" />
+    <Project Path="tests/StateForge.AspNetCore.Tests/StateForge.AspNetCore.Tests.csproj" />
     <Project Path="tests/StateForge.Persistence.EntityFrameworkCore.Tests/StateForge.Persistence.EntityFrameworkCore.Tests.csproj" />
     <Project Path="tests/StateForge.Persistence.Tests/StateForge.Persistence.Tests.csproj" />
     <Project Path="tests/StateForge.SourceGenerators.Tests/StateForge.SourceGenerators.Tests.csproj" />

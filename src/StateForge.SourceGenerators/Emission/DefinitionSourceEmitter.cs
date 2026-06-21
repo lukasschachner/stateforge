@@ -92,16 +92,16 @@ public static class DefinitionSourceEmitter
 
         foreach (var completion in declaration.CompletionDeclarations)
         {
-            if (declaration.States.Any(s => s.IdentityKey == completion.SourceStateKey) &&
-                declaration.States.Any(s => s.IdentityKey == completion.TargetStateKey))
+            if (declaration.States.Any(s => string.Equals(s.IdentityKey, completion.SourceStateKey, StringComparison.Ordinal)) &&
+                declaration.States.Any(s => string.Equals(s.IdentityKey, completion.TargetStateKey, StringComparison.Ordinal)))
                 sb.Append("    machine.State(").Append(completion.SourceExpression).Append(").OnCompletion().GoTo(")
                     .Append(completion.TargetExpression).AppendLine(");");
         }
 
         foreach (var transition in declaration.Transitions)
         {
-            var source = declaration.States.FirstOrDefault(s => s.IdentityKey == transition.SourceStateKey);
-            var declaredEvent = declaration.Events.FirstOrDefault(e => e.IdentityKey == transition.EventKey);
+            var source = declaration.States.FirstOrDefault(s => string.Equals(s.IdentityKey, transition.SourceStateKey, StringComparison.Ordinal));
+            var declaredEvent = declaration.Events.FirstOrDefault(e => string.Equals(e.IdentityKey, transition.EventKey, StringComparison.Ordinal));
             if (source is null || declaredEvent is null) continue;
 
             sb.Append("    machine.State(").Append(source.ValueExpression).Append(")");
@@ -142,7 +142,7 @@ public static class DefinitionSourceEmitter
         if (region.InitialStateExpression is null) return;
 
         var memberships = declaration.RegionMemberships
-            .Where(m => m.OwnerCompositeStateKey == region.OwnerCompositeStateKey &&
+            .Where(m => string.Equals(m.OwnerCompositeStateKey, region.OwnerCompositeStateKey, StringComparison.Ordinal) &&
                         string.Equals(m.RegionName, region.RegionName, StringComparison.Ordinal))
             .ToArray();
         var memberExpressions = memberships
